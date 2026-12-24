@@ -29,6 +29,8 @@ export function IdentityIntro() {
         alt={t("imageAlt")}
         fill
         sizes={PHOTO_SIZES}
+        // Fills a 4K screen, where the default 75 smears hair and fabric.
+        quality={85}
         loading="eager"
         fetchPriority="high"
         className="identity-photo"

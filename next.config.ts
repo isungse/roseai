@@ -13,6 +13,8 @@ const LEGACY_DEMOS = ["performance", "service-desk", "workforce-monitor"];
 const nextConfig: NextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
+    // 85 is for the full-window intro photo; every other image uses 75.
+    qualities: [75, 85],
   },
   experimental: {
     optimizePackageImports: ["lucide-react"],
