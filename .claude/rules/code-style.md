@@ -6,8 +6,8 @@ ROSE-AI 홈페이지의 코드 컨벤션, 네이밍 규칙, 폴더 구조를 정
 
 ```
 app/                     # 한국어 고정 — 로케일 세그먼트 없음 (i18n.md)
-  layout.tsx             # 루트 레이아웃: 셸 · TopBar · Footer · JSON-LD
-  page.tsx               # 홈 = 제품 허브
+  layout.tsx             # 루트 레이아웃: TopBar · Footer · JSON-LD
+  page.tsx               # 홈
   [feature]/page.tsx     # 기능 상세 (generateStaticParams + dynamicParams = false)
   tour/page.tsx          # 전체 메뉴 투어
   _components/           # 홈·상세·투어가 함께 쓰는 페이지 컴포넌트
@@ -15,10 +15,10 @@ app/                     # 한국어 고정 — 로케일 세그먼트 없음 (i
   not-found.tsx · opengraph-image.tsx · sitemap.ts · robots.ts
 components/
   ui/                    # 원자 단위 (ButtonLink, RevealText…)
-  layout/                # TopBar, TopBarNav, Logo, Footer, 홈 첫 화면(IdentityIntro · HomeOnly)
+  layout/                # TopBar, NavLink, Logo, Footer, 홈 첫 화면(IdentityIntro · HomeOnly)
 lib/
   data/                  # 번역 불변 데이터 상수와 경로 헬퍼 (works.ts)
-  works/                 # 서버 전용 헬퍼 (images.ts, metadata.ts)
+  works/                 # 화면 그림(pictures.ts) · 투어 스냅샷 주소(snapshots.ts) · metadata.ts
   env.ts · fonts.ts · utils.ts
 i18n/request.ts          # next-intl 요청 설정 (locale 고정)
 messages/ko.json         # 메시지 파일 하나
@@ -65,13 +65,13 @@ public/                  # 정적 에셋 (images/works, demos/works)
 
 | 요소 | 경계 |
 |---|---|
-| `TopBar` shell | Server — 메시지로 링크 라벨을 풀어 plain props 로 `TopBarNav` 에 넘긴다 |
-| `TopBarNav` | Client leaf — 현재 페이지 표시와 가로 메뉴의 노출·스크롤 제어 |
+| `TopBar` | Server — 링크 라벨과 배치 |
+| `NavLink` | Client leaf — 현재 페이지에 `aria-current` 만 붙인다 |
 | `HomeOnly` | Client leaf — 주소가 홈일 때만 children(서버에서 만든 `IdentityIntro`)을 그린다. 인트로는 TopBar 위·셸 밖이라 루트 레이아웃에 있어야 하는데, 레이아웃은 주소를 모른다 |
-| `FeatureTabs` | Client — 활성 탭 상태, 방향키. 첫 탭은 SSR |
-| `FeatureRail` | Client leaf — 서버에서 만든 기능 카드를 children 으로 받아 수동 스크롤만 처리 |
-| `TourExplorer` | Client — URL에서 선택·역할·모바일 보기를 파생(`useSearchParams`, 페이지의 `Suspense` 유지) |
-| 그 밖의 섹션 (`WorksHero`, `FeatureGrid` …) | Server — `useTranslations` 로 문자열을 해석해 렌더 |
+| `DocumentTabs` | Client — 활성 탭, 방향키, 펼침. 문서 그림은 서버에서 만들어 props 로 받는다 |
+| `CoreFeatureList` | Client — 포인터·포커스가 놓인 기능의 미리보기. 그림은 서버에서 만들어 props 로 받는다 |
+| `TourExplorer` | Client — URL에서 화면과 기기를 파생(`useSearchParams`, 페이지의 `Suspense` 유지) |
+| `ScreenPicture`·`ScreenTile` 과 그 밖의 섹션 | Server — `useTranslations` 로 문자열을 해석해 렌더 |
 | `RevealText` | Server-safe 순수 컴포넌트 — 단어를 `--i` 인덱스 span 으로 분해만 하고 애니메이션은 CSS (`.word-in`) 가 담당 |
 
 원칙: Server Component 가 데이터와 children 을 Client Component 에 props 로 내려준다. Client 안에서 다시 Server 를 import 하는 것은 불가능하므로, Client → Server 의존이 생기면 경계 설계가 잘못된 것이다.
@@ -89,18 +89,13 @@ public/                  # 정적 에셋 (images/works, demos/works)
 
 ### URL과 투어 상태
 
-- 선택 메뉴(`menu`), 보기 역할(`role`), 모바일 목록 보기(`view=menu`)는 URL이 단일 기준이다. URL을 처음 읽은 뒤 별도 `useState` 로 복제하지 않는다. 그래야 주소 공유·새로고침·뒤로가기·앞으로가기가 같은 화면을 복원한다.
+- 선택한 화면(`menu`)과 기기(`view=pc|phone`)는 URL이 단일 기준이다. URL을 처음 읽은 뒤 별도 `useState` 로 복제하지 않는다. 그래야 주소 공유·새로고침·뒤로가기·앞으로가기가 같은 화면을 복원한다.
 - 정적 투어의 화면 선택은 Next.js가 지원하는 native `history.pushState` 로 바꿔 불필요한 서버 요청을 피한다. 현재 URL에서 필요한 파라미터만 고쳐 기존 query와 hash 를 유지한다.
-- 관리자 메뉴 딥링크는 관리자 보기를 연다. 일반 직원 보기로 전환할 때 관리자 화면은 기본 메뉴로 돌아간다. 유효하지 않은 값은 기본 메뉴·일반 직원 보기로 해석한다.
+- `view` 가 없으면 방문자의 화면 폭을 따른다. 모르는 값과 옛 파라미터는 오류 없이 기본 화면으로 해석한다.
+- 휴대폰 화면이 없는 메뉴는 PC 화면으로 보인다. URL의 `view` 는 그대로 두어, 다음 메뉴에서 고른 기기가 이어진다.
 - `useSearchParams` 는 별도 reader 안에 두고 기존 `Suspense` fallback 을 유지한다. URL 변화를 effect로 다시 선택 state에 복사하지 않는다.
-- URL 필드는 `TourUrlState` 객체로 묶고, 미리보기 렌더와 view 타입은 `TourPane` 으로 분리한다. 서버의 `tourData` 에서는 타입만 import 하며, 기존 타입 경로가 필요하면 type-only re-export 로 유지한다.
-
-### 수동 기능 레일
-
-- 기능 카드는 서버 컴포넌트에서 만들고 `FeatureRail` 에 children 으로 전달한다. 레일의 클라이언트 책임은 스크롤과 양 끝의 버튼 상태뿐이다.
-- CSS 가로 overflow와 scroll snap 을 사용한다. 이동량은 실제 카드 폭 + gap 에서 읽고, 레이아웃 치수를 JavaScript 상수로 중복하지 않는다. 카드 치수는 `design-system.md` 에 정의한다.
-- 자동 재생·무한 순환·복제 카드를 넣지 않는다. 터치·트랙패드·이전/다음 버튼·카드의 키보드 포커스로 탐색하며, 양 끝에서는 해당 버튼을 비활성화한다.
-- `ResizeObserver` 와 passive scroll listener 는 해제 함수를 갖춘다. 모션 감소 환경에서는 부드러운 이동을 생략한다. 접근성 조건은 `accessibility.md` 를 따른다.
+- 스냅샷은 같은 출처의 정적 HTML이라 iframe 안의 링크 클릭을 부모가 받아 URL로 바꾼다(`TourFrame`). 투어에 있는 화면만 받고, 나머지는 브라우저에 맡긴다. iframe 에 직접 이동시키면 메뉴 표시와 어긋난다.
+- 화면 메타데이터의 모양은 `tourView.ts` 의 타입이 정한다. 서버의 `tourData` 가 아이콘까지 만들어 넘기므로 클라이언트는 메시지와 아이콘 목록을 import 하지 않는다.
 
 ### 루트 레이아웃에 홈 화면을 둘 때
 
