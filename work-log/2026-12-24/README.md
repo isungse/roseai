@@ -95,7 +95,7 @@
 | 휴대폰 390×844 평균 밝기 (0–255) · 거의 검정인 면적 | 73 · 51% | 103 · 23% |
 | 32인치 2560×1300 평균 밝기 · 거의 검정인 면적 | 79 · 35% | 102 · 18% |
 | 사진이 늘어나는 배율: 32인치 QHD · 32인치 4K · 3배 화면 휴대폰 | 1.31 · 1.97 · 2.31 | 0.70 · 1.05 · 1.23 |
-| 브라우저가 받는 사진 (AVIF): 1440 · 1920 창 / 32인치 · 3배 화면 휴대폰 | 24 KB / 27 KB | 39 KB / 107 KB |
+| 브라우저가 받는 사진 (AVIF): 1440 창 / 32인치 · 3배 화면 휴대폰 | 24 KB / 27 KB | 37 KB / 116 KB |
 
 ### 검증
 
@@ -106,5 +106,7 @@
 | 가로 넘침 · 인트로 높이 · 페이지 오류 | 0 · 창 높이와 같음 · 0건 |
 | 다른 페이지 (`/approval`, `/tour`, 없는 주소) | 인트로 사진의 `img` · preload 0건 |
 | Lighthouse 13.6.0, 홈 모바일, 로컬 프로덕션 빌드 2회 | 성능 100 · 접근성 100, LCP 0.9초, CLS 0 |
+| Lighthouse 13.6.0, Preview, 모바일 | 홈 2회 모두 성능 99 · 접근성 100 · SEO 100, LCP 1.4초와 1.1초. `/approval` 은 성능 93 · 접근성 100 · SEO 100. SEO 는 운영 밖에서 막아 둔 두 항목을 뺀 값 |
+| Preview 응답과 사진 크기 | 페이지 7개 · sitemap · OG 이미지 200. 사진은 1440 창 37 KB, 32인치와 3배 화면 휴대폰 116 KB |
 
 바뀐 파일: `public/images/intro-desk.jpg`, `app/globals.css`(`identity-shade`), `components/layout/IdentityIntro.tsx`, `next.config.ts`, 규칙 `design-system.md` · `deployment.md`.
