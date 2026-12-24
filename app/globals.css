@@ -220,30 +220,45 @@ textarea:focus-visible {
   .identity-cue {
     animation: identity-cue 2400ms ease-in-out 2;
   }
-  /* Two shades hold white text above 4.5:1: a band behind the menu row, where
-     the sky is brightest, and a rise from the bottom behind the sentence. On
-     narrow windows the sentence reaches further up the photo. */
+  /* Two shades hold white text above 4.5:1 and leave the rest of the photo as
+     bright as it is: a band behind the menu row, where the sky is brightest,
+     and a rise from the bottom that fades out just above the sentence. The
+     stops are in px because the text keeps its height while the window grows;
+     sized in percent they darkened most of a phone. `min()` only takes over on
+     short windows. */
   .identity-shade {
     --top-shade: linear-gradient(
       180deg,
-      --alpha(var(--color-ink) / 66%),
-      --alpha(var(--color-ink) / 58%) 60px,
-      transparent 200px
+      --alpha(var(--color-ink) / 62%),
+      --alpha(var(--color-ink) / 58%) 52px,
+      --alpha(var(--color-ink) / 44%) 80px,
+      --alpha(var(--color-ink) / 24%) 112px,
+      --alpha(var(--color-ink) / 9%) 146px,
+      transparent 188px
     );
     background:
       var(--top-shade),
       linear-gradient(
         0deg,
-        --alpha(var(--color-ink) / 90%),
-        --alpha(var(--color-ink) / 78%) 38%,
-        transparent 70%
+        --alpha(var(--color-ink) / 70%),
+        --alpha(var(--color-ink) / 56%) 250px,
+        --alpha(var(--color-ink) / 34%) 316px,
+        --alpha(var(--color-ink) / 12%) 379px,
+        transparent 440px
       );
   }
   @media (min-width: 768px) {
     .identity-shade {
       background:
         var(--top-shade),
-        linear-gradient(0deg, --alpha(var(--color-ink) / 74%), transparent 58%);
+        linear-gradient(
+          0deg,
+          --alpha(var(--color-ink) / 66%),
+          --alpha(var(--color-ink) / 46%) min(32%, 290px),
+          --alpha(var(--color-ink) / 28%) min(42%, 385px),
+          --alpha(var(--color-ink) / 10%) min(52%, 474px),
+          transparent min(62%, 560px)
+        );
     }
   }
 }

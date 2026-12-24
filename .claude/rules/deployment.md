@@ -160,6 +160,7 @@ git metadata 정리(`worktree remove`) 는 보통 성공하지만 디스크 디�
 ### `next.config.ts` 기본값
 
 - `images.formats: ["image/avif", "image/webp"]` — LCP·대역폭 개선 (SEO 가산점).
+- `images.qualities: [75, 85]` — 85 는 창 전체를 채우는 정체성 인트로 사진에만 쓴다. Next 16 은 이 목록에 없는 `quality` 를 가장 가까운 값으로 바꾸므로 목록에 먼저 넣어야 한다.
 - `experimental.optimizePackageImports: ["lucide-react"]` — 아이콘 트리셰이킹. 새 배럴-export 패키지(헤드리스 UI 킷 등) 도입 시 여기에 추가.
 - 새 옵션을 넣기 전에 Next 16 기준 stable/experimental 상태를 문서에서 확인.
 
