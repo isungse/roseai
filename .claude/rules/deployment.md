@@ -24,7 +24,7 @@ Vercel Pro 배포. 도메인 `roseai.co.kr` (+ `www.roseai.co.kr` → apex 리�
 | `REVALIDATE_TOKEN`                     | All (서버)   | On-demand ISR secret                                                                                 |
 | `VERCEL_ENV`                           | Vercel 자동  | `app/robots.ts` 가 `production` 일 때만 크롤링을 허용한다. 직접 등록하지 않는다                      |
 | `NEXT_PUBLIC_SUPABASE_URL`             | All (서버)   | 1:1 문의를 저장하는 Supabase 프로젝트 주소. 서버에서만 읽는다 (`inquiry.md`)                         |
-| `SUPABASE_SECRET_KEY`                  | All (서버)   | 위 프로젝트의 secret key. 문의 저장과 접수 횟수 확인에 쓴다                                          |
+| `SUPABASE_SECRET_KEY`                  | All (서버)   | 위 프로젝트의 secret key. 문의 저장에 쓴다(횟수 제한은 테이블이 건다)                                          |
 | `RESEND_API_KEY` · `INQUIRY_NOTIFY_FROM` · `INQUIRY_NOTIFY_TO` | All (서버, 선택) | 문의 알림 메일. 셋이 모두 있을 때만 보낸다                                    |
 
 1:1 문의의 저장·알림·운영 절차는 `inquiry.md` 에 있다. `IP_HASH_SECRET` 은 쓰지 않는다 — Vercel 에 남아 있으면 지워도 된다.

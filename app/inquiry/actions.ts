@@ -11,27 +11,14 @@ import {
   type InquiryState,
 } from "@/lib/data/inquiry";
 import { notifyInquiry, type InquiryMail } from "@/lib/inquiry/notify";
-import { countRecentInquiries, hashIp, insertInquiry } from "@/lib/inquiry/store";
+import { hashIp, insertInquiry, type InsertOutcome } from "@/lib/inquiry/store";
 import { parseInquiry, type Inquiry } from "@/lib/inquiry/validate";
-
-const MAX_PER_HOUR = 5;
 
 async function clientIpHash(): Promise<string | null> {
   // Vercel sets x-forwarded-for itself; the first entry is the visitor.
   const forwarded = (await headers()).get("x-forwarded-for") ?? "";
   const ip = forwarded.split(",")[0]?.trim();
   return ip ? hashIp(ip) : null;
-}
-
-async function overLimit(ipHash: string | null): Promise<boolean> {
-  if (!ipHash) return false;
-  try {
-    return (await countRecentInquiries(ipHash)) >= MAX_PER_HOUR;
-  } catch (error) {
-    // A failed count must not turn a real inquiry away; the insert decides.
-    console.error("[inquiry]", error instanceof Error ? error.message : error);
-    return false;
-  }
 }
 
 async function composeMail(inquiry: Inquiry): Promise<InquiryMail> {
@@ -79,16 +66,19 @@ export async function submitInquiry(
     return { status: "invalid", errors: parsed.errors, values: parsed.values };
   }
 
+  // The table itself holds the hourly limit per address (supabase/migrations),
+  // so the insert is both the limit check and the storing.
+  let outcome: InsertOutcome;
   try {
-    const ipHash = await clientIpHash();
-    if (await overLimit(ipHash)) {
-      return { status: "failed", reason: "rateLimited", values: parsed.values };
-    }
-    await insertInquiry(parsed.inquiry, ipHash);
+    outcome = await insertInquiry(parsed.inquiry, await clientIpHash());
   } catch (error) {
     // Message only: it names the HTTP status or the missing variable, never the inquiry.
     console.error("[inquiry]", error instanceof Error ? error.message : error);
     return { status: "failed", reason: "unavailable", values: parsed.values };
+  }
+  if (outcome === "limited") {
+    console.warn("[inquiry] hourly limit reached for one address — submission refused");
+    return { status: "failed", reason: "rateLimited", values: parsed.values };
   }
 
   // The inquiry is stored: from here on nothing may turn that into a failure.

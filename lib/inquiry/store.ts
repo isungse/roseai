@@ -8,16 +8,23 @@ import { serverEnv } from "@/lib/env.server";
 import type { Inquiry } from "./validate";
 
 // Inquiries are stored in the Supabase table `works_inquiries` through the
-// Data API (PostgREST) with plain fetch: two requests do not justify a client
+// Data API (PostgREST) with plain fetch: one request does not justify a client
 // library. The table has RLS on and no policies, so only the secret key the
 // server holds can reach it (supabase/migrations).
 
 const TABLE = "works_inquiries";
-const WINDOW_MS = 60 * 60 * 1000;
 const TIMEOUT_MS = 8000;
 
-function endpoint(query = ""): string {
-  return `${serverEnv.supabaseUrl}/rest/v1/${TABLE}${query}`;
+// The table refuses a sixth inquiry from one address within an hour by raising
+// this SQLSTATE (the insert trigger in supabase/migrations). The limit is
+// decided there, next to the rows it counts, so submissions that arrive
+// together cannot slip past it.
+const LIMIT_REACHED = "PT429";
+
+export type InsertOutcome = "stored" | "limited";
+
+function endpoint(): string {
+  return `${serverEnv.supabaseUrl}/rest/v1/${TABLE}`;
 }
 
 function authHeaders(): Record<string, string> {
@@ -36,25 +43,8 @@ export function hashIp(ip: string): string {
     .digest("hex");
 }
 
-/** How many inquiries this address sent in the last hour. */
-export async function countRecentInquiries(ipHash: string): Promise<number> {
-  const since = new Date(Date.now() - WINDOW_MS).toISOString();
-  const query = `?select=id&limit=1&ip_hash=eq.${ipHash}&created_at=gte.${encodeURIComponent(since)}`;
-  const response = await fetch(endpoint(query), {
-    method: "HEAD",
-    headers: { ...authHeaders(), Prefer: "count=exact" },
-    cache: "no-store",
-    signal: AbortSignal.timeout(TIMEOUT_MS),
-  });
-  if (!response.ok) throw new Error(`count failed: HTTP ${response.status}`);
-
-  // PostgREST answers `Content-Range: 0-0/5`, or `*/0` when nothing matches.
-  const total = Number(response.headers.get("content-range")?.split("/")[1]);
-  if (!Number.isInteger(total)) throw new Error("count failed: no total in Content-Range");
-  return total;
-}
-
-export async function insertInquiry(inquiry: Inquiry, ipHash: string | null): Promise<void> {
+/** Stores one inquiry. "limited" means the address has reached the hourly limit and nothing was stored. */
+export async function insertInquiry(inquiry: Inquiry, ipHash: string | null): Promise<InsertOutcome> {
   const response = await fetch(endpoint(), {
     method: "POST",
     headers: {
@@ -77,17 +67,23 @@ export async function insertInquiry(inquiry: Inquiry, ipHash: string | null): Pr
     cache: "no-store",
     signal: AbortSignal.timeout(TIMEOUT_MS),
   });
-  if (!response.ok) throw new Error(`insert failed: ${await describeError(response)}`);
+  if (response.ok) return "stored";
+
+  const failure = await readError(response);
+  // The code, not the status: a 429 from anything in front of the database is an outage, not this limit.
+  if (failure.code === LIMIT_REACHED) return "limited";
+  throw new Error(`insert failed: ${failure.summary}`);
 }
 
 // PostgREST puts the rejected row in `details` ("Failing row contains ..."),
 // so only the code and the message, which name the constraint or the missing
 // grant, may reach the logs.
-async function describeError(response: Response): Promise<string> {
+async function readError(response: Response): Promise<{ code: string; summary: string }> {
   try {
     const body = (await response.json()) as { code?: unknown; message?: unknown };
-    return `HTTP ${response.status} ${String(body.code ?? "")} ${String(body.message ?? "")}`.trim();
+    const code = typeof body.code === "string" ? body.code : "";
+    return { code, summary: `HTTP ${response.status} ${code} ${String(body.message ?? "")}`.trim() };
   } catch {
-    return `HTTP ${response.status}`;
+    return { code: "", summary: `HTTP ${response.status}` };
   }
 }
