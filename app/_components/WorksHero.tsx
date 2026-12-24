@@ -1,11 +1,9 @@
 import { useTranslations } from "next-intl";
-import Image from "next/image";
 
 import { ButtonLink } from "@/components/ui/ButtonLink";
-import { TOUR_HREF, WORKS_HUB_IMAGES } from "@/lib/data/works";
-import { heroArtwork, worksImage } from "@/lib/works/images";
+import { TOUR_HREF } from "@/lib/data/works";
 
-import { ScreenImage } from "./ScreenImage";
+import { ScreenPicture } from "./ScreenPicture";
 
 interface AccentedProps {
   text: string;
@@ -27,60 +25,39 @@ function Accented({ text, accent }: AccentedProps) {
 
 export function WorksHero() {
   const t = useTranslations("works.hero");
-  const art = heroArtwork();
-  const desktop = worksImage(WORKS_HUB_IMAGES.heroDesktop);
-  const mobile = worksImage(WORKS_HUB_IMAGES.heroMobile, "mobile");
 
   return (
-    <section className="px-6 pb-16 pt-12 md:px-10 md:pb-20 md:pt-20">
-      <div className="text-center">
-        <div className="mx-auto max-w-4xl">
-          <p className="text-sm font-semibold tracking-wide text-brand">
-            {t("eyebrow")}
-          </p>
-          <h1 className="mt-5 whitespace-pre-line text-h2 font-bold leading-snug tracking-tight md:text-intro">
+    <section className="overflow-hidden">
+      <div className="shell pt-12 md:pb-20 md:pt-20 lg:pb-28">
+        <div className="mx-auto max-w-4xl text-center">
+          <p className="text-body font-semibold text-brand">{t("eyebrow")}</p>
+          <h1 className="mt-4 whitespace-pre-line text-h2 font-bold leading-snug tracking-tight md:text-intro">
             {t("title")}
           </h1>
-          <p className="mx-auto mt-6 max-w-prose whitespace-pre-line text-body text-copy md:text-body-lg">
+          <p className="mx-auto mt-5 max-w-prose whitespace-pre-line text-balance text-body text-copy md:text-body-lg">
             <Accented text={t("lead")} accent={t("accent")} />
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <ButtonLink href="/#features">
-              {t("ctaFeatures")}
+            <ButtonLink href="/#updates">{t("ctaUpdates")}</ButtonLink>
+            <ButtonLink href={TOUR_HREF} variant="secondary">
+              {t("ctaTour")}
             </ButtonLink>
-            <ButtonLink href={TOUR_HREF} variant="secondary">{t("ctaTour")}</ButtonLink>
           </div>
         </div>
 
-        <div className="mx-auto mt-12 max-w-5xl md:mt-16">
-          {art ? (
-            // The artwork carries its own frames and background; the hero panel
-            // radius (design-system "rounded-2xl") is the only framing it gets.
-            <Image
-              src={art.src}
-              alt={t("artAlt")}
-              width={art.width}
-              height={art.height}
-              sizes="(min-width: 1152px) 1024px, 90vw"
-              className="block h-auto w-full rounded-2xl"
+        {/* The dashboard as a PC and a phone show it. A phone sees its own screen only, cut where the section ends. */}
+        <div className="relative mt-12 md:mt-16 md:pb-16 md:pr-10 lg:pr-20">
+          <div className="max-md:mx-auto max-md:max-h-136 max-md:max-w-sm overflow-hidden rounded-t-2xl border border-hair shadow-lg max-md:border-b-0 md:rounded-lg">
+            <ScreenPicture
+              name="dashboard"
+              alt={t("desktopAlt")}
+              sizes="(min-width: 1360px) 1200px, calc(100vw - 120px)"
+              phoneSizes="(min-width: 432px) 384px, calc(100vw - 48px)"
             />
-          ) : (
-            // Desktop capture with the phone capture overlapping its bottom-right
-            // corner; the padding reserves room for the overhang.
-            <div className="relative pb-14 pr-8 sm:pr-14">
-              <ScreenImage
-                image={desktop}
-                alt={t("desktopAlt")}
-                sizes="(min-width: 1024px) 58vw, 100vw"
-              />
-              <ScreenImage
-                image={mobile}
-                alt={t("mobileAlt")}
-                sizes="200px"
-                className="absolute bottom-0 right-0 w-[30%] max-w-[200px] rounded-2xl"
-              />
-            </div>
-          )}
+          </div>
+          <div className="absolute bottom-0 right-0 hidden w-1/5 min-w-44 overflow-hidden rounded-2xl border border-hair bg-paper shadow-lg md:block">
+            <ScreenPicture name="dashboardPhone" alt={t("mobileAlt")} sizes="(min-width: 1360px) 256px, 20vw" />
+          </div>
         </div>
       </div>
     </section>

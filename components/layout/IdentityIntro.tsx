@@ -37,14 +37,14 @@ export function IdentityIntro() {
       />
       <div aria-hidden="true" className="identity-shade absolute inset-0" />
 
-      {/* Same width and padding as the shell and the TopBar, so the logo and
-          the text keep one line while the page scrolls past. */}
-      <div className="relative mx-auto flex w-full max-w-[1360px] flex-1 flex-col px-7 md:px-10">
+      {/* The same shell as the TopBar, so the logo and the text keep one line
+          while the page scrolls past. */}
+      <div className="shell relative flex flex-1 flex-col">
         {/* The inquiry button joins this row once /inquiry is live. */}
         <div className="identity-fade flex min-h-21 items-center justify-between">
           <Logo product inverse />
-          <nav aria-label={t("navLabel")} className="hidden lg:block">
-            <ul className="flex gap-6">
+          <nav aria-label={t("navLabel")} className="hidden md:block">
+            <ul className="flex gap-5 lg:gap-6">
               {links.map((link) => (
                 <li key={link.href}>
                   <Link

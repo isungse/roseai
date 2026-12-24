@@ -1,6 +1,7 @@
-// Pretendard subset for the site. The full variable font is 2 MB; preloaded on every page it held mobile
-// LCP at ~13 s (works W9). This keeps only the characters the site's copy and code use, plus printable
-// ASCII, with every weight axis intact. Re-run after copy changes:
+// Font subsets for the site.
+// Pretendard: the full variable font is 2 MB; preloaded on every page it held mobile LCP at ~13 s (works W9).
+// This keeps only the characters the site's copy and code use, plus printable ASCII, with every weight axis
+// intact. JetBrains Mono: the five letters of the logo's `WORKS` at its one weight. Re-run after copy changes:
 //
 //   npm run font:subset
 //
@@ -13,6 +14,8 @@ const ROOT = path.resolve(import.meta.dirname, "..", "..");
 const FULL = path.join(ROOT, "node_modules/pretendard/dist/web/variable/woff2/PretendardVariable.woff2");
 const OUT_FONT = path.join(import.meta.dirname, "PretendardVariable.subset.woff2");
 const OUT_CHARS = path.join(import.meta.dirname, "subset-chars.ts");
+const MONO_FULL = path.join(ROOT, "node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2");
+const MONO_OUT = path.join(import.meta.dirname, "JetBrainsMono.wordmark.woff2");
 const SOURCES = ["messages", "app", "components", "lib"];
 
 const chars = new Set();
@@ -39,3 +42,7 @@ fs.writeFileSync(
     `export const SUBSET_CHARS = ${JSON.stringify(text)};\n`,
 );
 console.log(`[font] ${chars.size} characters → ${path.relative(ROOT, OUT_FONT)} (${(font.length / 1024).toFixed(0)} KB)`);
+
+const mono = await subsetFont(fs.readFileSync(MONO_FULL), "WORKS", { targetFormat: "woff2", variationAxes: { wght: 600 } });
+fs.writeFileSync(MONO_OUT, mono);
+console.log(`[font] WORKS → ${path.relative(ROOT, MONO_OUT)} (${mono.length} bytes)`);

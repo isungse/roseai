@@ -49,7 +49,7 @@ Vercel Pro 배포. 도메인 `roseai.co.kr` (+ `www.roseai.co.kr` → apex 리�
 - 파일 상단에 `import "server-only"` — 클라이언트 번들이 이 모듈을 import 하면 빌드가 즉시 실패. 비밀이 브라우저로 새는 것을 컴파일 타임에 차단.
 - 비밀값은 **getter** 로 정의해 lazy 평가. 모듈 import 만으로는 `throw` 하지 않고, 실제 접근 시점에 검증. 이로써 빈 값이어도 비관련 페이지 빌드는 통과 — secret 가 등록되지 않은 환경에서 unrelated 페이지가 무관한 이유로 깨지지 않음.
 - 사용처는 server-only 모듈에서만 (`app/api/**/route.ts` 등). Server Component 에서도 import 가능하지만 비밀을 직접 렌더하지 않을 것.
-- 같은 `server-only` 가드는 빌드 시 파일시스템을 읽는 `lib/works/images.ts` 에도 쓴다 — 비밀은 아니지만 클라이언트 번들에 `node:fs` 가 들어오는 것을 막는다.
+- 같은 `server-only` 가드는 빌드 시 파일시스템을 읽는 모듈(`lib/works/snapshots.ts`)에도 쓴다 — 비밀은 아니지만 클라이언트 번들에 `node:fs` 가 들어오는 것을 막는다.
 
 ### Vercel scope 분리 — Production / Preview / Development
 
