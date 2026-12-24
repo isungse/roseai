@@ -1,22 +1,14 @@
 import { useTranslations } from "next-intl";
 
-import { featureHref, TOUR_HREF, WORKS_FEATURES } from "@/lib/data/works";
-
 import { Logo } from "./Logo";
 import { TopBarNav } from "./TopBarNav";
+import { useProductLinks } from "./useProductLinks";
 
 // One bar for the whole site (works spec §2.1): product logo → home, then the
 // five features and the tour. No language toggle — the site is Korean-only.
 export function TopBar() {
   const t = useTranslations();
-
-  const links = [
-    ...WORKS_FEATURES.map((f) => ({
-      href: featureHref(f.slug),
-      label: t(`works.features.${f.slug}.name`),
-    })),
-    { href: TOUR_HREF, label: t("works.nav.tour") },
-  ];
+  const links = useProductLinks();
 
   return (
     <header className="sticky top-0 z-50 border-b border-hair bg-paper/90 backdrop-blur-md">

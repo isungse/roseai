@@ -61,8 +61,6 @@ export function WorksHero() {
               alt={t("artAlt")}
               width={art.width}
               height={art.height}
-              loading="eager"
-              fetchPriority="high"
               sizes="(min-width: 1152px) 1024px, 90vw"
               className="block h-auto w-full rounded-2xl"
             />
@@ -73,7 +71,6 @@ export function WorksHero() {
               <ScreenImage
                 image={desktop}
                 alt={t("desktopAlt")}
-                priority
                 sizes="(min-width: 1024px) 58vw, 100vw"
               />
               <ScreenImage

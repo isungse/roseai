@@ -3,6 +3,8 @@ import { NextIntlClientProvider } from "next-intl";
 import { getTranslations } from "next-intl/server";
 
 import { Footer } from "@/components/layout/Footer";
+import { HomeOnly } from "@/components/layout/HomeOnly";
+import { IdentityIntro } from "@/components/layout/IdentityIntro";
 import { TopBar } from "@/components/layout/TopBar";
 import { WORKS_PRODUCT_NAME } from "@/lib/data/works";
 import { env } from "@/lib/env";
@@ -95,9 +97,14 @@ export default async function RootLayout({
           <a href="#main" className="skip-link">
             {t("skipToContent")}
           </a>
+          <HomeOnly>
+            <IdentityIntro />
+          </HomeOnly>
           <div className="mx-auto flex min-h-svh max-w-[1360px] flex-col bg-paper">
             <TopBar />
-            <main id="main" className="flex flex-1 flex-col">{children}</main>
+            <main id="main" className="flex flex-1 scroll-mt-28 flex-col lg:scroll-mt-16">
+              {children}
+            </main>
             <Footer />
           </div>
         </NextIntlClientProvider>

@@ -23,6 +23,11 @@ export async function generateMetadata(): Promise<Metadata> {
 export default function HomePage() {
   return (
     <>
+      {/* After a navigation Next.js scrolls to the page's first element, or
+          stays put when that is already in view. The intro above pushes the
+          hero one screen down, so without a first element at the top of the
+          document the logo link would skip the intro or stop halfway down it. */}
+      <span aria-hidden="true" className="absolute left-0 top-0 size-px" />
       <WorksHero />
       <ValueSections />
       <Highlights />
