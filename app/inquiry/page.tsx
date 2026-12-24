@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 
 import { ButtonLink } from "@/components/ui/ButtonLink";
-import { INQUIRY_HREF } from "@/lib/data/inquiry";
+import { INQUIRY_HREF, INQUIRY_LISTED } from "@/lib/data/inquiry";
 import { TOUR_HREF } from "@/lib/data/works";
 import { worksMetadata } from "@/lib/works/metadata";
 
@@ -16,11 +16,14 @@ interface InquiryStep {
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("inquiry.meta");
-  return worksMetadata({
-    path: INQUIRY_HREF,
-    title: t("title"),
-    description: t("description"),
-  });
+  return {
+    ...worksMetadata({
+      path: INQUIRY_HREF,
+      title: t("title"),
+      description: t("description"),
+    }),
+    ...(!INQUIRY_LISTED && { robots: { index: false } }),
+  };
 }
 
 // The one place a visitor can reach the maker: a 1:1 adoption inquiry.

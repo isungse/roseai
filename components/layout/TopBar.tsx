@@ -1,7 +1,7 @@
 import { useTranslations } from "next-intl";
 
 import { ButtonLink } from "@/components/ui/ButtonLink";
-import { INQUIRY_HREF } from "@/lib/data/inquiry";
+import { INQUIRY_HREF, INQUIRY_LISTED } from "@/lib/data/inquiry";
 import { featureHref, TOUR_HREF, WORKS_FEATURES } from "@/lib/data/works";
 
 import { Logo } from "./Logo";
@@ -35,7 +35,7 @@ export function TopBar() {
       <div className="flex flex-col lg:h-16 lg:flex-row lg:items-center lg:justify-between lg:px-10">
         <div className="flex h-16 items-center justify-between px-7 md:px-10 lg:px-0">
           <Logo product />
-          {inquiry("lg:hidden")}
+          {INQUIRY_LISTED && inquiry("lg:hidden")}
         </div>
         <div className="min-w-0 lg:flex lg:items-center lg:gap-3">
           <TopBarNav
@@ -44,7 +44,7 @@ export function TopBar() {
             previousLabel={t("works.nav.previous")}
             nextLabel={t("works.nav.next")}
           />
-          {inquiry("hidden lg:inline-flex")}
+          {INQUIRY_LISTED && inquiry("hidden lg:inline-flex")}
         </div>
       </div>
     </header>

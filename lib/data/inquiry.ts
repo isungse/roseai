@@ -4,6 +4,13 @@
 export const INQUIRY_HREF = "/inquiry";
 
 /**
+ * Whether the site leads visitors to the inquiry. The top bar button, the closing band, the footer link and the
+ * sitemap entry all follow this one switch, and the page is noindex while it is off. Off since 2026-12-25 (owner
+ * decision): turn it on once the storage is connected and tested. The page still opens by its address, for testing.
+ */
+export const INQUIRY_LISTED: boolean = false;
+
+/**
  * Version of the privacy notice the visitor agreed to, stored with each
  * inquiry. Bump it whenever `inquiry.form.consent.*` changes, so a stored
  * consent can always be matched to the text that was on screen.

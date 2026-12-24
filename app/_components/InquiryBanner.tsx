@@ -1,12 +1,13 @@
 import { useTranslations } from "next-intl";
 
 import { ButtonLink } from "@/components/ui/ButtonLink";
-import { INQUIRY_HREF } from "@/lib/data/inquiry";
+import { INQUIRY_HREF, INQUIRY_LISTED } from "@/lib/data/inquiry";
 
 // Closing band of the home, feature and tour pages: after the product has
 // been shown, the one next step the site offers is a 1:1 adoption inquiry.
 export function InquiryBanner() {
   const t = useTranslations("inquiry.banner");
+  if (!INQUIRY_LISTED) return null;
 
   return (
     <section className="border-t border-hair">

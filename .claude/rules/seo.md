@@ -29,7 +29,7 @@ alternates: { canonical: path }   // "/", "/approval", "/tour" …
 
 ## Sitemap / Robots
 
-- `app/sitemap.ts` 에서 공개 페이지를 전부 배출한다 (홈 · 기능 상세 · 투어 · 도입 문의). 스냅샷·옛 주소는 넣지 않는다.
+- `app/sitemap.ts` 에서 공개 페이지를 전부 배출한다 (홈 · 기능 상세 · 투어, 그리고 메뉴에 보일 때의 도입 문의 — `inquiry.md`). 스냅샷·옛 주소는 넣지 않는다.
 - `changeFrequency`, `lastModified` 는 실제 업데이트 기준이 있을 때만 채운다 (거짓 값 금지).
 - `app/robots.ts` 에서 `sitemap` 절대 URL 명시. 운영에서는 `/demos/` 를 disallow (스냅샷은 자체 noindex 도 있다).
 - 프리뷰/스테이징은 `robots` 에서 `disallow: '/'` 강제 (`VERCEL_ENV !== "production"`).
