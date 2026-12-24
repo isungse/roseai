@@ -34,6 +34,7 @@
 - **기능 상세 5개**: 탭 속에 숨어 있던 내용을 전부 펼친 타일로 바꿨다. 타일마다 투어의 그 화면을 여는 링크가 있다.
 - **전체 메뉴 투어**: 왼쪽 사이드바 대신 묶음과 화면을 고르는 두 줄 메뉴(휴대폰은 목록 상자), PC와 휴대폰 크기 전환, 제품 안의 메뉴와 제목도 눌리는 미리보기, 전체 메뉴 한눈에 보기. 보기 권한 전환(일반 직원/관리자)은 없애고 관리자 메뉴에 표시를 달았다.
 - **공통**: 바닥글에 메뉴와 「화면 속 회사·인물·문서는 모두 가상입니다」. 없는 주소 화면도 같은 셸을 쓴다.
+- **가벼워진 첫 화면**: 로고의 `WORKS` 다섯 글자 때문에 모든 페이지가 40 KB 글꼴을 첫 그림보다 먼저 받고 있었다. 다섯 글자만 담은 1 KB 파일로 바꿨다(모양은 같다). 브라우저로 보내던 문구 파일 전체도 뺐다 — 문구는 모두 서버에서 그린다. 페이지마다 HTML 이 7–8 KB 줄었다.
 
 ### 제품 화면
 
@@ -73,7 +74,8 @@
 | 기능 상세 | `FeaturePage`, `OtherFeatures`, 함께 쓰는 `ScreenTile`, `ScreenPicture`, `NoteList`, `SectionHeading` |
 | 투어 | `app/tour/page.tsx`, `TourExplorer`, `TourPicker`, `TourStage`, `TourFrame`, `TourOverview`, `tourData`, `tourView` |
 | 틀 | `app/layout.tsx`, `app/not-found.tsx`, `app/globals.css`, `components/layout/` 의 `TopBar`, `NavLink`, `Footer`, `Logo`, `IdentityIntro` |
-| 데이터와 문구 | `lib/data/works.ts`, `lib/works/pictures.ts`, `lib/works/snapshots.ts`, `messages/ko.json`, 글꼴 서브셋 |
+| 데이터와 문구 | `lib/data/works.ts`, `lib/works/pictures.ts`, `lib/works/snapshots.ts`, `messages/ko.json` |
+| 글꼴 | `lib/fonts.ts`, `app/fonts/` (Pretendard 서브셋 다시 생성, 로고용 `JetBrainsMono.wordmark.woff2` 추가), 만드는 도구로 `@fontsource-variable/jetbrains-mono` (개발 의존성) |
 | 지운 것 | `ValueSections`, `FeatureGrid`, `FeatureRail`, `FeatureTabs`, `ScreenImage`, `TourPane`, `TopBarNav`, `lib/works/images.ts`, `lib/works/image-metadata.ts`, 옛 화면 그림 32장, `public/demos/works/checkin-home/` |
 | 주소 이동 | `next.config.ts` |
 | 규칙 | `.claude/rules/` 의 `content`, `design-system`, `accessibility`, `code-style`, `seo`, `i18n`, `deployment` |
@@ -90,7 +92,10 @@
 | axe 전체 규칙, 화면 상태 20가지 | 위반 0건 |
 | 스냅샷 검사 | 8가지 검사 전부 통과. PC 43개와 휴대폰 33개, 그림 71/71, 외부 주소와 금지어 0건 |
 | 주소 이동 (`/works/*`, `/ko/*`, `/en/*`, 지운 미리보기) | 308 한 번에 도착 |
-| Lighthouse 13.6.0, 모바일, 로컬 | 홈 2회와 `/tour` 모두 성능 100 · 접근성 100 · SEO 100, LCP 0.9초, CLS 0. `/approval` 은 접근성 100 · SEO 100, 성능은 느린 회선을 실제로 걸어 93 (LCP 2.2초). SEO 는 운영 밖에서 막아 둔 `is-crawlable`·`robots-txt` 를 뺀 값 |
+| Preview 배포 | 페이지 7개와 sitemap, robots, 공유 카드, 화면 미리보기 200. 없는 주소 404, 옛 주소 308 한 번. 휴대폰과 넓은 창에서 그림 117개가 모두 떴다 |
+| Lighthouse 13.6.0, 모바일, Preview | 성능: 홈 100, 투어 100, 전자결재 94·94·95, 메신저 93·94, 근태관리 91, 게시판 92, 업무지원 92. 접근성과 SEO 는 전부 100. LCP 는 홈과 투어 1.0–1.1초, 기능 상세 2.8–3.5초. CLS 0.001 이하. SEO 는 운영 밖에서 막아 둔 `is-crawlable`·`robots-txt` 를 뺀 값 |
+
+첫 측정에서는 전자결재가 89·93, 메신저가 90 이었다. 위의 「가벼워진 첫 화면」이 그 결과를 보고 고친 것이다.
 
 ### 보류 사항
 
