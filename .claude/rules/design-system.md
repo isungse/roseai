@@ -74,6 +74,8 @@
 
 한국어 소개 본문과 제목은 Pretendard 를 먼저 사용한다. `font-display` 는 Inter 우선이며, 폰트 역할은 CSS 변수로 선택한다.
 
+**입력 글자는 `font-input`(시스템 글꼴).** 방문자가 적는 글자는 어떤 한글이든 올 수 있는데 Pretendard 는 사이트 문구만 남긴 서브셋이라, 그대로 두면 한 단어 안에서 두 글꼴이 섞인다. `input`·`textarea`·`select` 와, 방문자가 적은 값을 되보여 주는 자리에는 `font-input` 을 쓴다.
+
 | 토큰 | 크기 | Line-height | 용도 |
 |---|---|---|---|
 | `text-display` | 56 | 1.05 | 큰 display 문구 |
@@ -138,6 +140,13 @@ TopBar 는 데스크톱 64px, 모바일 로고 64px + 메뉴 48px이며 sticky �
 | `rounded-2xl` | 24px | 히어로 패널 |
 
 반경은 위 값을 `globals.css` 의 `--radius-sm/md/lg/2xl` 에 명시한다. Tailwind 기본값과 문서값이 다르게 적용되지 않게 한다. 그림자는 `shadow-sm`, `shadow-md`, `shadow-lg` 만 사용한다.
+
+## 버튼 · 입력
+
+- 버튼 모양은 `components/ui/buttonStyles.ts` 의 `buttonClass()` 한 곳에서 나온다 — 이동(`ButtonLink`)과 제출(`<button>`)이 같은 모양을 쓴다. 변형은 `primary`(브랜드 레드) · `secondary`(헤어라인) · `inverse`(잉크 패널 위 — primary 의 hover 색이 잉크라 패널에 묻힌다), 크기는 `md`(48px) · `sm`(40px, 상단 바).
+- 입력은 `rounded-sm` · `border-hair` · 흰 배경, 포커스는 `border-brand` + `ring-1 ring-brand`, 오류는 `border-brand` 와 아이콘이 붙은 문장. 글자는 16px 이상으로 둔다(모바일 브라우저가 작은 입력 글자에서 화면을 확대한다).
+- 오류 문장(브랜드 레드)은 흰 배경에서만 쓴다 — `g50` 위에서는 대비가 4.5:1 아래로 떨어진다. 그래서 양식은 흰 카드에, 안내문만 `g50` 상자에 둔다.
+- **`cn()` 과 커스텀 글자 크기**: tailwind-merge 는 `text-body`·`text-h3` 같은 커스텀 크기를 색으로 읽어 `text-ink` 와 함께 넘기면 한쪽을 지운다. 크기와 색이 함께 든 문자열은 `cn()` 에 넣지 않고 그대로 이어 붙인다.
 
 ## 모션
 

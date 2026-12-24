@@ -5,6 +5,7 @@ import { Suspense } from "react";
 import { TOUR_HREF } from "@/lib/data/works";
 import { worksMetadata } from "@/lib/works/metadata";
 
+import { InquiryBanner } from "../_components/InquiryBanner";
 import { TourExplorer, TourExplorerFromUrl } from "../_components/TourExplorer";
 import { buildTourGroups } from "../_components/tourData";
 
@@ -63,6 +64,7 @@ export default async function WorksTourPage() {
           </Suspense>
         </div>
       </section>
+      <InquiryBanner />
     </>
   );
 }

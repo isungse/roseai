@@ -6,7 +6,7 @@ import { worksImage } from "@/lib/works/images";
 
 import { ScreenImage } from "./ScreenImage";
 
-// Last hub section: the whole menu, no inquiry CTA (owner decision 2026-10-27).
+// The whole menu in one click; the inquiry band follows it (InquiryBanner).
 export function TourBanner() {
   const t = useTranslations("works.tourBanner");
 

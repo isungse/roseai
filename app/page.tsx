@@ -5,6 +5,7 @@ import { worksMetadata } from "@/lib/works/metadata";
 
 import { FeatureGrid } from "./_components/FeatureGrid";
 import { Highlights } from "./_components/Highlights";
+import { InquiryBanner } from "./_components/InquiryBanner";
 import { TourBanner } from "./_components/TourBanner";
 import { ValueSections } from "./_components/ValueSections";
 import { WorksHero } from "./_components/WorksHero";
@@ -19,7 +20,8 @@ export async function generateMetadata(): Promise<Metadata> {
   });
 }
 
-// The introduction explains the product; the tour owns the complete menu.
+// The introduction explains the product, the tour owns the complete menu,
+// and the page closes on the one next step: a 1:1 adoption inquiry.
 export default function HomePage() {
   return (
     <>
@@ -28,6 +30,7 @@ export default function HomePage() {
       <Highlights />
       <FeatureGrid />
       <TourBanner />
+      <InquiryBanner />
     </>
   );
 }

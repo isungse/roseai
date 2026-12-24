@@ -12,6 +12,7 @@ import { cn } from "@/lib/utils";
 import { worksImage } from "@/lib/works/images";
 
 import { FeatureTabs } from "./FeatureTabs";
+import { InquiryBanner } from "./InquiryBanner";
 import { ScreenImage } from "./ScreenImage";
 import { SectionHeading } from "./SectionHeading";
 
@@ -118,7 +119,7 @@ export function FeaturePage({ feature }: FeaturePageProps) {
         </div>
       </section>
 
-      {/* T5 — other features + tour; the page ends here, no inquiry CTA */}
+      {/* T5 — other features + tour */}
       <section>
         <div className="px-7 py-16 md:px-10 md:py-20 lg:py-28">
           <SectionHeading
@@ -159,6 +160,9 @@ export function FeaturePage({ feature }: FeaturePageProps) {
           </ButtonLink>
         </div>
       </section>
+
+      {/* T6 — the page closes on the 1:1 adoption inquiry */}
+      <InquiryBanner />
     </>
   );
 }
