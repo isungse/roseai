@@ -14,13 +14,14 @@ export interface TourItemView {
   /** Whether the snapshot file exists yet (checked at build time). */
   available: boolean;
   featureHref: string | null;
+  /** Shown in the admin view only: the item's own flag, or its group's. */
+  adminOnly: boolean;
 }
 
 export interface TourGroupView {
   key: string;
   label: string;
   icon: ReactNode | null;
-  adminOnly: boolean;
   items: TourItemView[];
 }
 

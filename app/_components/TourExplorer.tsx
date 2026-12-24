@@ -55,22 +55,18 @@ export function TourExplorerFromUrl(props: Omit<TourExplorerProps, "url">) {
 
 export function TourExplorer({ groups, labels, defaultKey, url = DEFAULT_URL }: TourExplorerProps) {
   const { menu: requested, role: requestedRole, showMenu } = url;
-  const entries = useMemo(
-    () =>
-      groups.flatMap((g) =>
-        g.items.map((item) => ({ item, admin: g.adminOnly })),
-      ),
-    [groups],
-  );
-  const selectedEntry =
-    entries.find((e) => e.item.key === requested) ??
-    entries.find((e) => e.item.key === defaultKey) ??
-    entries[0];
+  const items = useMemo(() => groups.flatMap((g) => g.items), [groups]);
+  const selected =
+    items.find((item) => item.key === requested) ??
+    items.find((item) => item.key === defaultKey) ??
+    items[0];
 
-  const role: Role = selectedEntry.admin || requestedRole === "admin" ? "admin" : "employee";
-  const selected = selectedEntry.item;
+  const role: Role = selected.adminOnly || requestedRole === "admin" ? "admin" : "employee";
   const mobileDetail = requested !== null && !showMenu;
-  const visibleGroups = groups.filter((g) => role === "admin" || !g.adminOnly);
+  // Admin-only menus — whole groups, or one item inside a member group — show in the admin view only.
+  const visibleGroups = groups
+    .map((g) => ({ ...g, items: g.items.filter((item) => role === "admin" || !item.adminOnly) }))
+    .filter((g) => g.items.length > 0);
   const previewRef = useRef<HTMLDivElement>(null);
   const selectedMenuRef = useRef<HTMLButtonElement>(null);
   const pendingFocus = useRef<"preview" | "menu" | null>(null);
@@ -87,7 +83,7 @@ export function TourExplorer({ groups, labels, defaultKey, url = DEFAULT_URL }: 
   function switchRole(next: Role) {
     updateTourUrl({
       role: next === "admin" ? "admin" : null,
-      menu: next === "employee" && selectedEntry.admin ? defaultKey : requested,
+      menu: next === "employee" && selected.adminOnly ? defaultKey : requested,
     });
   }
 

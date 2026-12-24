@@ -17,7 +17,6 @@ export function buildTourGroups(t: Translate): TourGroupView[] {
       icon: GroupIcon ? (
         <GroupIcon size={20} strokeWidth={1.75} aria-hidden="true" />
       ) : null,
-      adminOnly: group.adminOnly === true,
       items: group.items.map((item) => {
         const Icon = item.icon;
         return {
@@ -38,6 +37,7 @@ export function buildTourGroups(t: Translate): TourGroupView[] {
           external: item.external === true,
           available: item.snapshot ? snapshotAvailable(item.snapshot) : false,
           featureHref: item.feature ? featureHref(item.feature) : null,
+          adminOnly: group.adminOnly === true || item.adminOnly === true,
         };
       }),
     };

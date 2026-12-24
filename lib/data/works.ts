@@ -7,8 +7,10 @@ import {
   Briefcase,
   Building2,
   Calendar,
+  CalendarCheck,
   CalendarClock,
   CalendarDays,
+  Car,
   ChartLine,
   CheckSquare,
   ClipboardList,
@@ -21,8 +23,10 @@ import {
   FilePen,
   FileSignature,
   FileText,
+  Flag,
   FolderClosed,
   FolderOpen,
+  Fuel,
   Hash,
   Headset,
   Inbox,
@@ -43,6 +47,7 @@ import {
   Settings,
   ShieldCheck,
   SlidersHorizontal,
+  Store,
   Trash2,
   Users,
   Vote,
@@ -172,6 +177,8 @@ export interface WorksMenuItem {
   external?: true;
   /** Core feature with its own detail page. */
   feature?: WorksFeatureSlug;
+  /** Listed in the admin view only, although its group is open to every member. */
+  adminOnly?: true;
 }
 
 export interface WorksMenuGroup {
@@ -182,7 +189,8 @@ export interface WorksMenuGroup {
   items: readonly WorksMenuItem[];
 }
 
-// Order and grouping follow the product sidebar (AppLayout.tsx, 2026-10-27).
+// Order and grouping follow the product sidebar (AppLayout.tsx, 2026-12-24). The product's
+// 「즐겨찾기」 group is left out: it lists whatever each member starred, not a menu of its own.
 export const WORKS_MENU: readonly WorksMenuGroup[] = [
   {
     key: "home",
@@ -211,6 +219,7 @@ export const WORKS_MENU: readonly WorksMenuGroup[] = [
     icon: CalendarClock,
     items: [
       { key: "schedule", icon: CalendarDays, snapshot: "attendance-schedule", feature: "attendance" },
+      { key: "teamLeave", icon: CalendarCheck, snapshot: "attendance-team-leave" },
       { key: "attendanceManage", icon: ClipboardList, snapshot: "attendance-manage" },
     ],
   },
@@ -243,15 +252,19 @@ export const WORKS_MENU: readonly WorksMenuGroup[] = [
       { key: "support", icon: Headset, snapshot: "support", feature: "support" },
       { key: "manuals", icon: BookOpen, snapshot: "manuals" },
       { key: "polls", icon: Vote, snapshot: "polls" },
+      { key: "market", icon: Store, snapshot: "market" },
       { key: "messenger", icon: MessageSquare, snapshot: "messenger", feature: "messenger" },
-      { key: "mail", icon: Mail, snapshot: null, external: true },
       { key: "portal", icon: LayoutGrid, snapshot: null, external: true },
+      { key: "mail", icon: Mail, snapshot: null, external: true },
     ],
   },
   {
     key: "statistics",
     icon: ChartLine,
-    items: [{ key: "statistics", icon: BarChart3, snapshot: "statistics" }],
+    items: [
+      { key: "statistics", icon: BarChart3, snapshot: "statistics" },
+      { key: "travelExpenseStats", icon: Fuel, snapshot: null, adminOnly: true },
+    ],
   },
   {
     key: "orgAdmin",
@@ -288,6 +301,8 @@ export const WORKS_MENU: readonly WorksMenuGroup[] = [
       { key: "boardAdmin", icon: Settings, snapshot: "admin-boards" },
       { key: "releaseNotes", icon: RefreshCw, snapshot: null },
       { key: "meetingRooms", icon: DoorOpen, snapshot: null },
+      { key: "travelExpenses", icon: Car, snapshot: null },
+      { key: "reports", icon: Flag, snapshot: null },
     ],
   },
 ];
