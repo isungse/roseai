@@ -37,6 +37,16 @@
   --text-h2--line-height: 1.2;
   --text-h3: 24px;
   --text-h3--line-height: 1.3;
+  /* Identity intro: one sentence that fills a photo on any window, so these
+     three follow the window width instead of stepping at breakpoints. */
+  --text-identity: clamp(40px, 6.4vw, 96px);
+  --text-identity--line-height: 1.14;
+  --text-identity--letter-spacing: -0.035em;
+  --text-identity-line: clamp(20px, 2.1vw, 34px);
+  --text-identity-line--line-height: 1.3;
+  --text-identity-line--letter-spacing: -0.02em;
+  --text-identity-name: clamp(14px, 1.1vw, 17px);
+  --text-identity-name--line-height: 1.5;
   --text-body-lg: 18px;
   --text-body-lg--line-height: 1.6;
   --text-body: 16px;
@@ -77,6 +87,11 @@ body {
 :focus-visible {
   outline: 2px solid var(--color-brand);
   outline-offset: 2px;
+}
+
+/* On the intro photo the brand ring sinks into the picture. */
+.on-photo :focus-visible {
+  outline-color: var(--color-paper);
 }
 
 /* Underline-style form fields carry their own focus signal via
@@ -166,5 +181,84 @@ textarea:focus-visible {
     display: inline-block;
     animation: word-in 220ms var(--default-transition-timing-function) both;
     animation-delay: calc(var(--i) * 25ms);
+  }
+
+  /* Identity intro (components/layout/IdentityIntro). Everything plays once and
+     rests within 5 s, so it needs no pause control (WCAG 2.2.2). */
+  @keyframes identity-grow {
+    from { transform: scale(1); }
+  }
+  @keyframes identity-rise {
+    from { transform: translateY(36px); }
+  }
+  @keyframes identity-fade {
+    from { opacity: 0; }
+  }
+  @keyframes identity-cue {
+    from { transform: translateY(-16px); }
+    to { transform: translateY(48px); }
+  }
+  .identity-photo {
+    object-fit: cover;
+    /* Keeps the head and back of the person in frame at every width. */
+    object-position: 72% 50%;
+    transform: scale(1.05);
+    animation: identity-grow 5s var(--default-transition-timing-function) both;
+  }
+  /* The sentence moves but never fades in. Browsers leave a photo that fills
+     the window out of LCP, which makes the sentence the largest paint, and
+     starting it transparent took mobile LCP from 0.9 s to 4.4 s. */
+  .identity-rise {
+    animation: identity-rise 1100ms var(--default-transition-timing-function) both;
+  }
+  .identity-fade {
+    animation: identity-fade 1200ms var(--default-transition-timing-function) 200ms both;
+  }
+  .identity-fade-late {
+    animation: identity-fade 1400ms var(--default-transition-timing-function) 1300ms both;
+  }
+  .identity-cue {
+    animation: identity-cue 2400ms ease-in-out 2;
+  }
+  /* Two shades hold white text above 4.5:1 and leave the rest of the photo as
+     bright as it is: a band behind the menu row, where the sky is brightest,
+     and a rise from the bottom that fades out just above the sentence. The
+     stops are in px because the text keeps its height while the window grows;
+     sized in percent they darkened most of a phone. `min()` only takes over on
+     short windows. */
+  .identity-shade {
+    --top-shade: linear-gradient(
+      180deg,
+      --alpha(var(--color-ink) / 62%),
+      --alpha(var(--color-ink) / 58%) 52px,
+      --alpha(var(--color-ink) / 44%) 80px,
+      --alpha(var(--color-ink) / 24%) 112px,
+      --alpha(var(--color-ink) / 9%) 146px,
+      transparent 188px
+    );
+    background:
+      var(--top-shade),
+      linear-gradient(
+        0deg,
+        --alpha(var(--color-ink) / 70%),
+        --alpha(var(--color-ink) / 56%) 250px,
+        --alpha(var(--color-ink) / 34%) 316px,
+        --alpha(var(--color-ink) / 12%) 379px,
+        transparent 440px
+      );
+  }
+  @media (min-width: 768px) {
+    .identity-shade {
+      background:
+        var(--top-shade),
+        linear-gradient(
+          0deg,
+          --alpha(var(--color-ink) / 66%),
+          --alpha(var(--color-ink) / 46%) min(32%, 290px),
+          --alpha(var(--color-ink) / 28%) min(42%, 385px),
+          --alpha(var(--color-ink) / 10%) min(52%, 474px),
+          transparent min(62%, 560px)
+        );
+    }
   }
 }

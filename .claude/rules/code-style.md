@@ -15,7 +15,7 @@ app/                     # 한국어 고정 — 로케일 세그먼트 없음 (i
   not-found.tsx · opengraph-image.tsx · sitemap.ts · robots.ts
 components/
   ui/                    # 원자 단위 (ButtonLink, RevealText…)
-  layout/                # TopBar, TopBarNav, Logo, Footer
+  layout/                # TopBar, TopBarNav, Logo, Footer, 홈 첫 화면(IdentityIntro · HomeOnly)
 lib/
   data/                  # 번역 불변 데이터 상수와 경로 헬퍼 (works.ts)
   works/                 # 서버 전용 헬퍼 (images.ts, metadata.ts)
@@ -67,6 +67,7 @@ public/                  # 정적 에셋 (images/works, demos/works)
 |---|---|
 | `TopBar` shell | Server — 메시지로 링크 라벨을 풀어 plain props 로 `TopBarNav` 에 넘긴다 |
 | `TopBarNav` | Client leaf — 현재 페이지 표시와 가로 메뉴의 노출·스크롤 제어 |
+| `HomeOnly` | Client leaf — 주소가 홈일 때만 children(서버에서 만든 `IdentityIntro`)을 그린다. 인트로는 TopBar 위·셸 밖이라 루트 레이아웃에 있어야 하는데, 레이아웃은 주소를 모른다 |
 | `FeatureTabs` | Client — 활성 탭 상태, 방향키. 첫 탭은 SSR |
 | `FeatureRail` | Client leaf — 서버에서 만든 기능 카드를 children 으로 받아 수동 스크롤만 처리 |
 | `TourExplorer` | Client — URL에서 선택·역할·모바일 보기를 파생(`useSearchParams`, 페이지의 `Suspense` 유지) |
@@ -100,6 +101,11 @@ public/                  # 정적 에셋 (images/works, demos/works)
 - CSS 가로 overflow와 scroll snap 을 사용한다. 이동량은 실제 카드 폭 + gap 에서 읽고, 레이아웃 치수를 JavaScript 상수로 중복하지 않는다. 카드 치수는 `design-system.md` 에 정의한다.
 - 자동 재생·무한 순환·복제 카드를 넣지 않는다. 터치·트랙패드·이전/다음 버튼·카드의 키보드 포커스로 탐색하며, 양 끝에서는 해당 버튼을 비활성화한다.
 - `ResizeObserver` 와 passive scroll listener 는 해제 함수를 갖춘다. 모션 감소 환경에서는 부드러운 이동을 생략한다. 접근성 조건은 `accessibility.md` 를 따른다.
+
+### 루트 레이아웃에 홈 화면을 둘 때
+
+- **`app/page.tsx` 는 문서 맨 위에 놓인 1px 요소로 시작한다. 지우지 않는다.** Next 라우터는 이동 뒤 페이지의 첫 요소로 스크롤하고, 그 요소가 이미 보이면 움직이지 않는다. 인트로가 레이아웃에 있어 히어로가 한 화면 아래로 밀리므로, 이 요소가 없으면 로고로 홈에 왔을 때 인트로를 건너뛰거나 중간에 멈춘다.
+- 레이아웃의 이미지는 `<img>` 가 아니라 `next/image` 로 그린다. 서버가 그린 `<img>` 는 React 가 preload 로 알리므로, 그 이미지를 보여 주지 않는 페이지도 내려받는다.
 
 ### 리스트 렌더의 key
 
