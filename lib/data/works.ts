@@ -47,12 +47,16 @@ import {
   Settings,
   ShieldCheck,
   SlidersHorizontal,
+  SquarePen,
+  Stamp,
   Store,
   Trash2,
   Users,
   Vote,
   type LucideIcon,
 } from "lucide-react";
+
+import type { PictureKey } from "@/lib/works/pictures";
 
 // Locale-invariant product metadata for the site. Human-readable strings live
 // under `works.*` in messages/ko.json (Korean-only, see i18n.md). Icons mirror
@@ -84,82 +88,157 @@ export function tourMenuHref(menuKey: string): string {
   return `${TOUR_HREF}?menu=${menuKey}`;
 }
 
+/**
+ * How a tile fills the 12-column row: half of it, all of it with the text above the picture, or all of it with
+ * the text beside a picture as wide as a half tile (`split`) or two thirds of the row (`side`).
+ */
+export type TileLayout = "half" | "top" | "split" | "side";
+
+export interface WorksTile {
+  /** Path under `works` that holds `title`, `body`, `alt` and, when the tile has them, `points` or `sums`. */
+  copy: string;
+  picture: PictureKey;
+  layout?: TileLayout;
+  /** Tour menu that opens the same screen. */
+  menu?: string;
+}
+
+/** Features added to the product lately, in the order the home page shows them. */
+export const WORKS_UPDATES: readonly WorksTile[] = [
+  { copy: "updates.items.line", picture: "line", menu: "approvalNew" },
+  { copy: "updates.items.leave", picture: "leave", menu: "formLeave" },
+  { copy: "updates.items.roster", picture: "roster", layout: "top", menu: "schedule" },
+  { copy: "updates.items.proofread", picture: "proofread" },
+  { copy: "updates.items.confirm", picture: "confirm", menu: "messenger" },
+  { copy: "updates.items.travel", picture: "travel", layout: "side", menu: "formTravel" },
+  { copy: "updates.items.todo", picture: "todo", menu: "todo" },
+  { copy: "updates.items.market", picture: "market", menu: "market" },
+];
+
+/** Added features told in words → `works.updates.more.<key>.{title,body}`. */
+export const WORKS_UPDATE_NOTES = [
+  "opinion",
+  "documentSearch",
+  "travelStats",
+  "leaveSync",
+  "references",
+  "app",
+] as const;
+
+export interface WorksDocument {
+  /** → `works.documents.items.<key>.{title,point,alt}` */
+  key: string;
+  picture: PictureKey;
+  /** Tour menu that opens the same document. */
+  menu: string;
+}
+
+/** Documents whose approval is finished, whole sheets. */
+export const WORKS_DOCUMENTS: readonly WorksDocument[] = [
+  { key: "expense", picture: "formExpense", menu: "formExpense" },
+  { key: "purchase", picture: "formPurchase", menu: "formPurchase" },
+  { key: "leave", picture: "formLeave", menu: "formLeave" },
+  { key: "travel", picture: "formTravel", menu: "formTravel" },
+  { key: "draft", picture: "formDraft", menu: "formDraft" },
+];
+
 export interface WorksFeature {
   slug: WorksFeatureSlug;
   icon: LucideIcon;
-  /** Desktop capture shown in the feature hero (see spec §8 for sizes). */
-  hero: string;
-  /** Tab keys → `works.features.<slug>.tabs.<key>` and an image per tab. */
-  tabs: readonly { key: string; image: string }[];
-  /** Deep-dive sections → `works.features.<slug>.sections.<key>`. */
-  sections: readonly { key: string; image: string }[];
+  /** Preview beside the feature list on the home page. */
+  preview: PictureKey;
+  /** Whole screen under the title of the feature page. */
+  hero: PictureKey;
+  /** Tour menu that opens the hero screen. */
+  menu: string;
+  tiles: readonly WorksTile[];
+  /** → `works.features.<slug>.notes.<key>.{title,body}` */
+  notes: readonly string[];
 }
 
 export const WORKS_FEATURES: readonly WorksFeature[] = [
   {
     slug: "approval",
     icon: FileSignature,
-    hero: "/images/works/approval/01-hero.jpg",
-    tabs: [
-      { key: "builder", image: "/images/works/approval/02-builder.jpg" },
-      { key: "line", image: "/images/works/approval/03-line.jpg" },
-      { key: "progress", image: "/images/works/approval/04-progress.jpg" },
+    preview: "coreApproval",
+    hero: "approvalList",
+    menu: "approvalMine",
+    tiles: [
+      { copy: "features.approval.tiles.line", picture: "approvalLine", menu: "approvalNew" },
+      { copy: "features.approval.tiles.template", picture: "approvalTemplate", menu: "approvalTemplates" },
+      { copy: "features.approval.tiles.progress", picture: "approvalProgress", menu: "approvalDetail" },
+      { copy: "features.approval.tiles.comments", picture: "approvalComments" },
+      { copy: "updates.items.proofread", picture: "proofread", layout: "split" },
+      { copy: "updates.items.travel", picture: "travel", layout: "side", menu: "formTravel" },
+      {
+        copy: "features.approval.tiles.travelStats",
+        picture: "approvalTravelStats",
+        layout: "side",
+        menu: "travelExpenseStats",
+      },
     ],
-    sections: [
-      { key: "numbering", image: "/images/works/approval/07-numbering.jpg" },
-    ],
+    notes: ["bulk", "delegate", "recall", "documentSearch", "references", "retention"],
   },
   {
     slug: "messenger",
     icon: MessageSquare,
-    hero: "/images/works/messenger/01-hero.jpg",
-    tabs: [
-      { key: "rooms", image: "/images/works/messenger/02-rooms.jpg" },
-      { key: "files", image: "/images/works/messenger/03-files.jpg" },
-      { key: "desktop", image: "/images/works/messenger/06-desktop.jpg" },
+    preview: "coreMessenger",
+    hero: "messengerChat",
+    menu: "messenger",
+    tiles: [
+      { copy: "updates.items.confirm", picture: "confirm" },
+      { copy: "features.messenger.tiles.files", picture: "messengerFiles" },
+      { copy: "features.messenger.tiles.app", picture: "messengerApp", layout: "side" },
     ],
-    sections: [
-      { key: "mobile", image: "/images/works/messenger/09-mobile.jpg" },
-    ],
+    notes: ["readers", "remove", "reactions", "retention", "mobile", "report"],
   },
   {
     slug: "attendance",
     icon: CalendarClock,
-    hero: "/images/works/attendance/01-hero.jpg",
-    tabs: [
-      { key: "schedule", image: "/images/works/attendance/02-schedule.jpg" },
-      { key: "leave", image: "/images/works/attendance/03-leave.jpg" },
-      { key: "wifi", image: "/images/works/attendance/04-wifi.jpg" },
+    preview: "coreAttendance",
+    hero: "attendanceSchedule",
+    menu: "schedule",
+    tiles: [
+      { copy: "updates.items.leave", picture: "leave", menu: "formLeave" },
+      { copy: "features.attendance.tiles.closing", picture: "attendanceClosing", menu: "attendanceManage" },
+      {
+        copy: "features.attendance.tiles.teamLeave",
+        picture: "attendanceLeave",
+        layout: "side",
+        menu: "teamLeave",
+      },
     ],
-    sections: [
-      { key: "manager", image: "/images/works/attendance/06-manager.jpg" },
-    ],
+    notes: ["checkin", "checkinSync", "leaveSync", "subDepartments", "overtime", "export"],
   },
   {
     slug: "board",
     icon: Newspaper,
-    hero: "/images/works/board/01-hero.jpg",
-    tabs: [
-      { key: "boards", image: "/images/works/board/02-boards.jpg" },
-      { key: "notice", image: "/images/works/board/03-notice.jpg" },
-      { key: "comments", image: "/images/works/board/05-comments.jpg" },
+    preview: "coreBoard",
+    hero: "boardNotice",
+    menu: "noticeBoard",
+    tiles: [
+      { copy: "features.board.tiles.post", picture: "boardPost", menu: "boardPost" },
+      { copy: "features.board.tiles.comments", picture: "boardComments", menu: "boardPost" },
+      {
+        copy: "features.board.tiles.department",
+        picture: "boardDepartment",
+        layout: "side",
+        menu: "departmentBoard",
+      },
     ],
-    sections: [
-      { key: "writing", image: "/images/works/board/07-writing.jpg" },
-    ],
+    notes: ["badge", "editor", "managers"],
   },
   {
     slug: "support",
     icon: Headset,
-    hero: "/images/works/support/01-hero.jpg",
-    tabs: [
-      { key: "intake", image: "/images/works/support/02-intake.jpg" },
-      { key: "routing", image: "/images/works/support/03-routing.jpg" },
-      { key: "status", image: "/images/works/support/05-status.jpg" },
+    preview: "coreSupport",
+    hero: "supportList",
+    menu: "support",
+    tiles: [
+      { copy: "features.support.tiles.type", picture: "supportType", menu: "supportNew" },
+      { copy: "features.support.tiles.timeline", picture: "supportTimeline" },
     ],
-    sections: [
-      { key: "detail", image: "/images/works/support/07-detail.jpg" },
-    ],
+    notes: ["owner", "alert", "move"],
   },
 ];
 
@@ -171,14 +250,14 @@ export interface WorksMenuItem {
   /** → `works.menu.items.<key>.{label,blurb}` */
   key: string;
   icon: LucideIcon;
-  /** Static snapshot slug under /demos/works/<slug>/index.html; `null` = admin-only panel. */
+  /** Published snapshot slug (`lib/works/snapshots.ts`); `null` = the tour lists the menu without a preview. */
   snapshot: string | null;
-  /** External system reached through the product (SSO / portal) — label only. */
-  external?: true;
   /** Core feature with its own detail page. */
   feature?: WorksFeatureSlug;
-  /** Listed in the admin view only, although its group is open to every member. */
+  /** For managers only, although its group is open to every member. */
   adminOnly?: true;
+  /** Reached from another screen: the tour opens it, but it is no menu of the product's sidebar. */
+  inner?: true;
 }
 
 export interface WorksMenuGroup {
@@ -204,6 +283,19 @@ export const WORKS_MENU: readonly WorksMenuGroup[] = [
       { key: "approvalInbox", icon: Inbox, snapshot: "approval-inbox", feature: "approval" },
       { key: "approvalMine", icon: FolderClosed, snapshot: "approval-my-documents" },
       { key: "approvalDrafts", icon: FilePen, snapshot: "approval-drafts" },
+      { key: "approvalNew", icon: SquarePen, snapshot: "approval-new", inner: true },
+      { key: "approvalDetail", icon: Stamp, snapshot: "approval-detail", inner: true },
+    ],
+  },
+  {
+    key: "documents",
+    icon: FileCheck,
+    items: [
+      { key: "formExpense", icon: FileText, snapshot: "approval-form-expense", inner: true },
+      { key: "formPurchase", icon: FileText, snapshot: "approval-form-purchase", inner: true },
+      { key: "formLeave", icon: FileText, snapshot: "approval-form-leave", inner: true },
+      { key: "formTravel", icon: FileText, snapshot: "approval-form-travel", inner: true },
+      { key: "formDraft", icon: FileText, snapshot: "approval-form-draft", inner: true },
     ],
   },
   {
@@ -240,6 +332,8 @@ export const WORKS_MENU: readonly WorksMenuGroup[] = [
     items: [
       { key: "noticeBoard", icon: Megaphone, snapshot: "board-notice", feature: "board" },
       { key: "departmentBoard", icon: Archive, snapshot: "board-department" },
+      { key: "boardPost", icon: FileText, snapshot: "board-post", inner: true },
+      { key: "boardWrite", icon: SquarePen, snapshot: "board-write", inner: true },
     ],
   },
   {
@@ -250,12 +344,13 @@ export const WORKS_MENU: readonly WorksMenuGroup[] = [
       { key: "reservations", icon: DoorOpen, snapshot: "reservations" },
       { key: "departmentTasks", icon: ListTodo, snapshot: "department-tasks" },
       { key: "support", icon: Headset, snapshot: "support", feature: "support" },
+      { key: "supportNew", icon: SquarePen, snapshot: "support-new", inner: true },
       { key: "manuals", icon: BookOpen, snapshot: "manuals" },
       { key: "polls", icon: Vote, snapshot: "polls" },
       { key: "market", icon: Store, snapshot: "market" },
       { key: "messenger", icon: MessageSquare, snapshot: "messenger", feature: "messenger" },
-      { key: "portal", icon: LayoutGrid, snapshot: null, external: true },
-      { key: "mail", icon: Mail, snapshot: null, external: true },
+      { key: "portal", icon: LayoutGrid, snapshot: null },
+      { key: "mail", icon: Mail, snapshot: null },
     ],
   },
   {
@@ -263,7 +358,7 @@ export const WORKS_MENU: readonly WorksMenuGroup[] = [
     icon: ChartLine,
     items: [
       { key: "statistics", icon: BarChart3, snapshot: "statistics" },
-      { key: "travelExpenseStats", icon: Fuel, snapshot: null, adminOnly: true },
+      { key: "travelExpenseStats", icon: Fuel, snapshot: "travel-expense-stats", adminOnly: true },
     ],
   },
   {
@@ -301,19 +396,8 @@ export const WORKS_MENU: readonly WorksMenuGroup[] = [
       { key: "boardAdmin", icon: Settings, snapshot: "admin-boards" },
       { key: "releaseNotes", icon: RefreshCw, snapshot: null },
       { key: "meetingRooms", icon: DoorOpen, snapshot: null },
-      { key: "travelExpenses", icon: Car, snapshot: null },
+      { key: "travelExpenses", icon: Car, snapshot: "admin-travel-expenses" },
       { key: "reports", icon: Flag, snapshot: null },
     ],
   },
 ];
-
-/** Screens the hub and tour show before the feature pages: hub hero + value sections. */
-export const WORKS_HUB_IMAGES = {
-  heroDesktop: "/images/works/hub/01-dashboard.jpg",
-  heroMobile: "/images/works/hub/02-dashboard-mobile.jpg",
-  collab: "/images/works/hub/03-messenger.jpg",
-  flow: "/images/works/hub/04-approval.jpg",
-  hr: "/images/works/hub/05-attendance.jpg",
-  tailored: "/images/works/hub/06-admin-templates.jpg",
-  sidebar: "/images/works/hub/07-sidebar.jpg",
-} as const;

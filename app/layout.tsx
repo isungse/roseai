@@ -100,9 +100,9 @@ export default async function RootLayout({
           <HomeOnly>
             <IdentityIntro />
           </HomeOnly>
-          <div className="mx-auto flex min-h-svh max-w-[1360px] flex-col bg-paper">
+          <div className="flex min-h-svh flex-col">
             <TopBar />
-            <main id="main" className="flex flex-1 scroll-mt-28 flex-col lg:scroll-mt-16">
+            <main id="main" className="flex flex-1 scroll-mt-28 flex-col md:scroll-mt-16">
               {children}
             </main>
             <Footer />

@@ -20,7 +20,7 @@ export function Logo({ size = "md", product = false, inverse = false }: LogoProp
   const tone = inverse ? "bg-paper" : "bg-ink";
 
   return (
-    <Link href="/" className="flex items-center gap-3">
+    <Link href="/" className="flex min-h-11 w-fit items-center gap-3">
       <span
         aria-hidden="true"
         className={`grid grid-cols-2 grid-rows-2 gap-px ${mark}`}

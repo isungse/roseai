@@ -1,23 +1,21 @@
+import { cn } from "@/lib/utils";
+
 interface SectionHeadingProps {
-  eyebrow: string;
   title: string;
+  /** Only where the title alone does not say what the section holds. */
+  eyebrow?: string;
   lead?: string;
-  id?: string;
+  className?: string;
 }
 
-export function SectionHeading({ eyebrow, title, lead, id }: SectionHeadingProps) {
+export function SectionHeading({ eyebrow, title, lead, className }: SectionHeadingProps) {
   return (
-    <div className="max-w-prose">
-      <p className="text-sm font-semibold text-brand">
-        {eyebrow}
-      </p>
-      <h2
-        id={id}
-        className="mt-3 text-h3 font-bold tracking-tight md:text-section"
-      >
+    <div className={cn("max-w-3xl", className)}>
+      {eyebrow && <p className="mb-3 text-body font-semibold text-copy">{eyebrow}</p>}
+      <h2 className="whitespace-pre-line text-balance text-h2 font-bold tracking-tight md:text-section">
         {title}
       </h2>
-      {lead && <p className="mt-5 text-body text-copy md:text-body-lg">{lead}</p>}
+      {lead && <p className="mt-4 text-pretty text-body text-copy md:text-body-lg">{lead}</p>}
     </div>
   );
 }
