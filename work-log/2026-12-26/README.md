@@ -62,6 +62,8 @@
 | `inquiry.form.consent.policy` | (없음) | 개인정보처리방침 보기 |
 | `inquiry.notify.subject` | [ROSE-AI WORKS] 도입 문의 — (회사) | [ROSE-AI WORKS] 새 도입 문의가 왔습니다 |
 | `inquiry.notify.body` | (방문자가 적은 값 전부) | 홈페이지에 새 도입 문의가 접수되었습니다. Supabase의 works_inquiries 테이블에서 내용을 확인하고, 문의에 적힌 이메일로 회신해 주세요. 개인정보 보호를 위해 이 메일에는 문의 내용을 담지 않습니다. |
+| `inquiry.form.title` | 문의 양식 | (화면에서 뺌 — 오너 요청. 화면 낭독기용 이름 `inquiry.form.label` 로만 남긴다) |
+| `inquiry.form.requiredNote` | (선택) 표시가 없는 항목은 모두 적어 주세요. | (삭제 — 오너 요청) |
 | `common.privacy` | (없음) | 개인정보처리방침 |
 
 `/privacy` 전문(오너 확정, 시행일은 공개하는 날로 맞춘다):

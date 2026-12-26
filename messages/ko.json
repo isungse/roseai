@@ -43,8 +43,7 @@
       ]
     },
     "form": {
-      "title": "문의 양식",
-      "requiredNote": "(선택) 표시가 없는 항목은 모두 적어 주세요.",
+      "label": "문의 양식",
       "optional": "(선택)",
       "fields": {
         "company": {

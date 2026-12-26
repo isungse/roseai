@@ -17,7 +17,7 @@ export function InquiryFields({ copy, values, errorOf }: InquiryFieldsProps) {
   const { fields, optional } = copy;
 
   return (
-    <div className="mt-8 flex flex-col gap-7">
+    <div className="flex flex-col gap-7">
       <div className="grid gap-7 md:grid-cols-2 md:gap-5">
         <TextField
           field={{ label: fields.company.label, error: errorOf("company") }}

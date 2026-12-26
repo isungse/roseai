@@ -31,8 +31,6 @@ interface InquiryFormProps {
   doneActions: ReactNode;
 }
 
-const TITLE_ID = "inquiry-form-title";
-
 // Two ways in, one action. Without JavaScript the browser posts the form
 // (`action={formAction}`) and the answer arrives as `posted`. With it, the
 // action is called directly, so a request that never reaches the server
@@ -116,20 +114,15 @@ export function InquiryForm({ copy, doneActions }: InquiryFormProps) {
       action={formAction}
       onSubmit={handleSubmit}
       noValidate
-      aria-labelledby={TITLE_ID}
+      aria-label={copy.label}
       className="self-start rounded-lg border border-hair p-6 md:p-10"
     >
-      <h2 id={TITLE_ID} className="text-h3 font-bold tracking-tight">
-        {copy.title}
-      </h2>
-      <p className="mt-2 text-sm text-g500">{copy.requiredNote}</p>
-
       {notice && (
         <p
           ref={noticeRef}
           tabIndex={-1}
           role="alert"
-          className="mt-6 flex scroll-mt-32 items-start gap-2 rounded-md border border-brand px-4 py-3 text-sm font-medium text-brand outline-none"
+          className="mb-8 flex scroll-mt-32 items-start gap-2 rounded-md border border-brand px-4 py-3 text-sm font-medium text-brand outline-none"
         >
           <CircleAlert size={16} strokeWidth={1.75} aria-hidden="true" className="mt-0.5 shrink-0" />
           {notice}

@@ -25,8 +25,8 @@ export interface InquiryConsentCopy {
 
 /** Every string the form shows, resolved on the server (code-style.md "use client"). */
 export interface InquiryFormCopy {
-  title: string;
-  requiredNote: string;
+  /** Names the form for screen readers; not drawn. */
+  label: string;
   optional: string;
   fields: {
     company: { label: string };
@@ -53,8 +53,7 @@ export function inquiryFormCopy(t: Translator): InquiryFormCopy {
   const max = INQUIRY_MAX_LENGTH;
 
   return {
-    title: t("title"),
-    requiredNote: t("requiredNote"),
+    label: t("label"),
     optional: t("optional"),
     fields: {
       company: { label: t("fields.company.label") },
