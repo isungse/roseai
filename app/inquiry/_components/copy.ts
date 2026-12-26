@@ -18,6 +18,8 @@ export interface InquiryConsentCopy {
   intro: string;
   items: { term: string; description: string }[];
   extra: string;
+  policy: string;
+  newWindow: string;
   label: string;
 }
 
@@ -81,6 +83,8 @@ export function inquiryFormCopy(t: Translator): InquiryFormCopy {
       intro: t("consent.intro"),
       items: t.raw("consent.items") as InquiryConsentCopy["items"],
       extra: t("consent.extra"),
+      policy: t("consent.policy"),
+      newWindow: t("consent.newWindow"),
       label: t("consent.label"),
     },
     submit: t("submit"),

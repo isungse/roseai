@@ -1,5 +1,7 @@
 import { Check } from "lucide-react";
 
+import { PRIVACY_HREF } from "@/lib/data/inquiry";
+
 import type { InquiryConsentCopy, InquiryOption } from "./copy";
 import { describedBy, fieldId, FieldNotes, type FieldText } from "./fields";
 
@@ -70,6 +72,15 @@ export function ConsentField({ copy, error, defaultChecked }: ConsentFieldProps)
           ))}
         </dl>
         <p className="mt-4">{copy.extra}</p>
+        {/* A new window, so what the visitor has typed stays on this page. */}
+        <a
+          href={PRIVACY_HREF}
+          target="_blank"
+          className="mt-1 inline-flex min-h-11 items-center font-medium text-ink underline underline-offset-4 hover:text-brand"
+        >
+          {copy.policy}
+          <span className="sr-only"> ({copy.newWindow})</span>
+        </a>
       </div>
       <label className="mt-4 flex cursor-pointer items-start gap-3">
         <input

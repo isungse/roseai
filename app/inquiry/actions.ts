@@ -5,46 +5,16 @@ import { after } from "next/server";
 
 import { getTranslations } from "next-intl/server";
 
-import {
-  INQUIRY_HEADCOUNTS,
-  INQUIRY_TOPICS,
-  type InquiryState,
-} from "@/lib/data/inquiry";
-import { notifyInquiry, type InquiryMail } from "@/lib/inquiry/notify";
+import type { InquiryState } from "@/lib/data/inquiry";
+import { notifyInquiry } from "@/lib/inquiry/notify";
 import { hashIp, insertInquiry, type InsertOutcome } from "@/lib/inquiry/store";
-import { parseInquiry, type Inquiry } from "@/lib/inquiry/validate";
+import { parseInquiry } from "@/lib/inquiry/validate";
 
 async function clientIpHash(): Promise<string | null> {
   // Vercel sets x-forwarded-for itself; the first entry is the visitor.
   const forwarded = (await headers()).get("x-forwarded-for") ?? "";
   const ip = forwarded.split(",")[0]?.trim();
   return ip ? hashIp(ip) : null;
-}
-
-async function composeMail(inquiry: Inquiry): Promise<InquiryMail> {
-  const t = await getTranslations("inquiry");
-  const topic = INQUIRY_TOPICS.find((item) => item.value === inquiry.topic);
-  const headcount = INQUIRY_HEADCOUNTS.find((item) => item.value === inquiry.headcount);
-  const empty = t("notify.empty");
-
-  const lines = [
-    [t("form.fields.company.label"), inquiry.company],
-    [t("form.fields.name.label"), inquiry.name],
-    [t("form.fields.email.label"), inquiry.email],
-    [t("form.fields.phone.label"), inquiry.phone ?? empty],
-    [
-      t("form.fields.headcount.label"),
-      headcount ? t(`form.fields.headcount.options.${headcount.key}`) : empty,
-    ],
-    [t("form.fields.topic.label"), topic ? t(`form.fields.topic.options.${topic.key}`) : empty],
-  ].map(([label, value]) => `${label}: ${value}`);
-
-  return {
-    // One line only: a company name must not break out of the subject.
-    subject: t("notify.subject", { company: inquiry.company.replace(/\s+/g, " ") }),
-    text: [...lines, "", t("form.fields.message.label"), inquiry.message, "", t("notify.footer")].join("\n"),
-    replyTo: inquiry.email,
-  };
 }
 
 // The first argument is the previous answer (`useActionState`). It travels
@@ -83,7 +53,8 @@ export async function submitInquiry(
 
   // The inquiry is stored: from here on nothing may turn that into a failure.
   try {
-    const mail = await composeMail(parsed.inquiry);
+    const t = await getTranslations("inquiry.notify");
+    const mail = { subject: t("subject"), text: t("body") };
     after(() => notifyInquiry(mail));
   } catch (error) {
     console.error("[inquiry] notification mail not sent:", error instanceof Error ? error.name : error);

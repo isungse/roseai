@@ -20,7 +20,7 @@ const SIZE: Record<ButtonSize, string> = {
 const VARIANT: Record<ButtonVariant, string> = {
   primary: "bg-brand text-paper hover:bg-ink",
   secondary: "border border-hair bg-paper text-ink hover:border-ink hover:bg-g50",
-  // On the intro photo: a white outline, filled on hover.
+  // On the black intro: a white outline, filled on hover.
   inverse: "border border-paper text-paper hover:bg-paper hover:text-ink",
 };
 

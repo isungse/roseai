@@ -1,7 +1,7 @@
 import { useTranslations } from "next-intl";
 import Link from "next/link";
 
-import { INQUIRY_HREF, INQUIRY_LISTED } from "@/lib/data/inquiry";
+import { INQUIRY_HREF, INQUIRY_LISTED, PRIVACY_HREF } from "@/lib/data/inquiry";
 
 import { Logo } from "./Logo";
 import { useProductLinks } from "./useProductLinks";
@@ -11,7 +11,12 @@ export function Footer() {
   const common = useTranslations("common");
   const links = [
     ...useProductLinks(),
-    ...(INQUIRY_LISTED ? [{ href: INQUIRY_HREF, label: common("inquiry") }] : []),
+    ...(INQUIRY_LISTED
+      ? [
+          { href: INQUIRY_HREF, label: common("inquiry") },
+          { href: PRIVACY_HREF, label: common("privacy") },
+        ]
+      : []),
   ];
 
   return (

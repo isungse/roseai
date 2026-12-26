@@ -3,6 +3,12 @@
 
 export const INQUIRY_HREF = "/inquiry";
 
+/** The privacy policy. The inquiry form is the only place that collects personal data, so the policy covers just that. */
+export const PRIVACY_HREF = "/privacy";
+
+/** The one address the site shows, on the privacy policy only (content.md). */
+export const PRIVACY_CONTACT_EMAIL = "inquiry@roseai.co.kr";
+
 /**
  * Whether the site leads visitors to the inquiry. The intro and top bar buttons, the closing band, the footer link and the
  * sitemap entry all follow this one switch, and the page is noindex while it is off. Off since 2026-12-25 (owner
@@ -15,7 +21,7 @@ export const INQUIRY_LISTED: boolean = false;
  * inquiry. Bump it whenever `inquiry.form.consent.*` changes, so a stored
  * consent can always be matched to the text that was on screen.
  */
-export const INQUIRY_NOTICE_VERSION = "2026-12-24";
+export const INQUIRY_NOTICE_VERSION = "2026-12-26";
 
 /** `value` is what the form posts and the database stores; `key` names the label. */
 export const INQUIRY_TOPICS = [

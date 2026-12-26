@@ -5,11 +5,10 @@ import { serverEnv } from "@/lib/env.server";
 const RESEND_ENDPOINT = "https://api.resend.com/emails";
 const TIMEOUT_MS = 8000;
 
+/** Fixed text: nothing the visitor wrote may reach the mail service (inquiry.md). */
 export interface InquiryMail {
   subject: string;
   text: string;
-  /** The visitor's address, so the operator answers by replying. */
-  replyTo: string;
 }
 
 /**
@@ -36,7 +35,6 @@ export async function notifyInquiry(mail: InquiryMail): Promise<void> {
         to: notifier.to.split(",").map((address) => address.trim()).filter(Boolean),
         subject: mail.subject,
         text: mail.text,
-        reply_to: [mail.replyTo],
       }),
       cache: "no-store",
       signal: AbortSignal.timeout(TIMEOUT_MS),
