@@ -1,7 +1,10 @@
 import { useTranslations } from "next-intl";
 import Link from "next/link";
 
+import { ButtonLink } from "@/components/ui/ButtonLink";
+import { INQUIRY_HREF, INQUIRY_LISTED } from "@/lib/data/inquiry";
 import { WORKS_PRODUCT_NAME } from "@/lib/data/works";
+import { cn } from "@/lib/utils";
 
 import { useProductLinks } from "./useProductLinks";
 
@@ -19,6 +22,7 @@ const SQUARES = [
 // hero below.
 export function IdentityIntro() {
   const t = useTranslations("works.intro");
+  const common = useTranslations("common");
   const links = useProductLinks();
 
   return (
@@ -29,10 +33,9 @@ export function IdentityIntro() {
       {/* The same shell as the TopBar, so the mark and the text keep one line
           with the page while it scrolls past. */}
       <div className="shell flex flex-1 flex-col">
-        {/* The inquiry button joins this row once /inquiry is live. */}
         <div className="flex min-h-21 items-center justify-end">
-          <nav aria-label={t("navLabel")} className="hidden md:block">
-            <ul className="flex gap-5 lg:gap-6">
+          <nav aria-label={t("navLabel")} className={cn("hidden md:block", INQUIRY_LISTED && "mr-4 lg:mr-6")}>
+            <ul className={cn("flex lg:gap-6", INQUIRY_LISTED ? "gap-3" : "gap-5")}>
               {links.map((link) => (
                 <li key={link.href}>
                   <Link
@@ -45,6 +48,11 @@ export function IdentityIntro() {
               ))}
             </ul>
           </nav>
+          {INQUIRY_LISTED && (
+            <ButtonLink href={INQUIRY_HREF} variant="inverse" size="sm">
+              {common("inquiry")}
+            </ButtonLink>
+          )}
         </div>
 
         <div className="@container my-auto py-6">
