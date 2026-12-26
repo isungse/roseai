@@ -30,8 +30,7 @@ export default async function InquiryPage() {
     <section>
       <div className="shell py-16 md:py-20 lg:py-28">
         <div className="mx-auto max-w-3xl">
-          {/* Heard, not drawn: the page shows the form alone (owner, 2026-12-26). */}
-          <h1 className="sr-only">{t("title")}</h1>
+          <h1 className="mb-6 text-h2 font-bold tracking-tight md:mb-8 md:text-h1">{t("title")}</h1>
           <InquiryForm
             copy={inquiryFormCopy(form)}
             doneActions={
