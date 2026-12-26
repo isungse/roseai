@@ -15,6 +15,10 @@ import type { Inquiry } from "./validate";
 const TABLE = "works_inquiries";
 const TIMEOUT_MS = 8000;
 
+// The form no longer asks for a type (2026-12-26), but the column is NOT NULL,
+// so every row gets the value for a plain adoption inquiry.
+const TOPIC = "adoption";
+
 // The table refuses a sixth inquiry from one address within an hour by raising
 // this SQLSTATE (the insert trigger in supabase/migrations). The limit is
 // decided there, next to the rows it counts, so submissions that arrive
@@ -54,7 +58,7 @@ export async function insertInquiry(inquiry: Inquiry, ipHash: string | null): Pr
       email: inquiry.email,
       phone: inquiry.phone,
       headcount: inquiry.headcount,
-      topic: inquiry.topic,
+      topic: TOPIC,
       message: inquiry.message,
       notice_version: INQUIRY_NOTICE_VERSION,
       consented_at: new Date().toISOString(),

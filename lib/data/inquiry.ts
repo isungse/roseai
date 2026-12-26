@@ -21,16 +21,9 @@ export const INQUIRY_LISTED: boolean = false;
  * inquiry. Bump it whenever `inquiry.form.consent.*` changes, so a stored
  * consent can always be matched to the text that was on screen.
  */
-export const INQUIRY_NOTICE_VERSION = "2026-12-26";
+export const INQUIRY_NOTICE_VERSION = "2026-12-26.2";
 
 /** `value` is what the form posts and the database stores; `key` names the label. */
-export const INQUIRY_TOPICS = [
-  { value: "adoption", key: "adoption" },
-  { value: "demo", key: "demo" },
-  { value: "feature", key: "feature" },
-  { value: "other", key: "other" },
-] as const;
-
 export const INQUIRY_HEADCOUNTS = [
   { value: "up_to_50", key: "upTo50" },
   { value: "up_to_300", key: "upTo300" },
@@ -38,7 +31,6 @@ export const INQUIRY_HEADCOUNTS = [
   { value: "over_1000", key: "over1000" },
 ] as const;
 
-export type InquiryTopic = (typeof INQUIRY_TOPICS)[number]["value"];
 export type InquiryHeadcount = (typeof INQUIRY_HEADCOUNTS)[number]["value"];
 
 /** Upper bounds shared by the inputs, the validation and the table checks. */
@@ -51,7 +43,7 @@ export const INQUIRY_MAX_LENGTH = {
 } as const;
 
 export type InquiryTextField = keyof typeof INQUIRY_MAX_LENGTH;
-export type InquiryField = InquiryTextField | "headcount" | "topic" | "consent";
+export type InquiryField = InquiryTextField | "headcount" | "consent";
 
 /** Why a field was rejected; the form maps a code to its message. */
 export type InquiryErrorCode = "required" | "tooLong" | "invalid";
@@ -63,7 +55,6 @@ export interface InquiryValues {
   email: string;
   phone: string;
   headcount: string;
-  topic: string;
   message: string;
   consent: boolean;
 }
@@ -74,7 +65,6 @@ export const EMPTY_INQUIRY_VALUES: InquiryValues = {
   email: "",
   phone: "",
   headcount: "",
-  topic: "",
   message: "",
   consent: false,
 };

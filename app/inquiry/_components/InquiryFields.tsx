@@ -1,6 +1,6 @@
 import { INQUIRY_MAX_LENGTH, type InquiryField, type InquiryValues } from "@/lib/data/inquiry";
 
-import { ChoiceField, ConsentField } from "./choices";
+import { ConsentField } from "./consent";
 import type { InquiryFormCopy } from "./copy";
 import { SelectField, TextAreaField, TextField } from "./fields";
 
@@ -57,12 +57,6 @@ export function InquiryFields({ copy, values, errorOf }: InquiryFieldsProps) {
           defaultValue={values.phone}
         />
       </div>
-      <ChoiceField
-        field={{ label: fields.topic.label, error: errorOf("topic") }}
-        name="topic"
-        options={fields.topic.options}
-        defaultValue={values.topic}
-      />
       <SelectField
         field={{ label: fields.headcount.label, optional, error: errorOf("headcount") }}
         name="headcount"

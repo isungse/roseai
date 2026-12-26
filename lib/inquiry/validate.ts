@@ -1,12 +1,10 @@
 import {
   INQUIRY_HEADCOUNTS,
   INQUIRY_MAX_LENGTH,
-  INQUIRY_TOPICS,
   type InquiryErrorCode,
   type InquiryField,
   type InquiryHeadcount,
   type InquiryTextField,
-  type InquiryTopic,
   type InquiryValues,
 } from "@/lib/data/inquiry";
 
@@ -17,7 +15,6 @@ export interface Inquiry {
   email: string;
   phone: string | null;
   headcount: InquiryHeadcount | null;
-  topic: InquiryTopic;
   message: string;
 }
 
@@ -44,10 +41,6 @@ function text(formData: FormData, name: string): string {
   return typeof value === "string" ? value.replace(/\r\n?/g, "\n").trim() : "";
 }
 
-function isTopic(value: string): value is InquiryTopic {
-  return INQUIRY_TOPICS.some((topic) => topic.value === value);
-}
-
 function isHeadcount(value: string): value is InquiryHeadcount {
   return INQUIRY_HEADCOUNTS.some((headcount) => headcount.value === value);
 }
@@ -59,7 +52,6 @@ function readValues(formData: FormData): InquiryValues {
     email: text(formData, "email"),
     phone: text(formData, "phone"),
     headcount: text(formData, "headcount"),
-    topic: text(formData, "topic"),
     message: text(formData, "message"),
     consent: formData.get("consent") === "on",
   };
@@ -78,12 +70,9 @@ export function parseInquiry(formData: FormData): InquiryParseResult {
   if (!errors.email && !EMAIL_RE.test(values.email)) errors.email = "invalid";
   if (values.phone && !errors.phone && !PHONE_RE.test(values.phone)) errors.phone = "invalid";
   if (values.headcount && !isHeadcount(values.headcount)) errors.headcount = "invalid";
-  if (!isTopic(values.topic)) errors.topic = values.topic ? "invalid" : "required";
   if (!values.consent) errors.consent = "required";
 
-  if (Object.keys(errors).length > 0 || !isTopic(values.topic)) {
-    return { ok: false, errors, values };
-  }
+  if (Object.keys(errors).length > 0) return { ok: false, errors, values };
 
   return {
     ok: true,
@@ -94,7 +83,6 @@ export function parseInquiry(formData: FormData): InquiryParseResult {
       email: values.email,
       phone: values.phone || null,
       headcount: isHeadcount(values.headcount) ? values.headcount : null,
-      topic: values.topic,
       message: values.message,
     },
   };

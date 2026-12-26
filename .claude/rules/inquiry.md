@@ -27,6 +27,7 @@
 ## 저장소 (Supabase)
 
 - 테이블 정의는 `supabase/migrations/` 의 SQL 이고, **Supabase Studio → SQL Editor 에서 직접 실행**한다(CLI 연동 없음). 파일명은 `YYYYMMDDHHMMSS_이름.sql`.
+- 문의 유형은 묻지 않는다(2026-12-26 오너 결정). 테이블의 `topic` 은 비울 수 없는 열이라 `lib/inquiry/store.ts` 가 언제나 `adoption` 을 넣는다 — 이 값으로 문의를 나누어 보지 않는다.
 - 길이·선택지 제한은 세 곳이 같아야 한다: `lib/data/inquiry.ts`(입력 `maxLength`·검증) · `lib/inquiry/validate.ts` · 테이블 `check`. 하나를 바꾸면 셋을 함께 바꾼다.
 - 테이블은 **RLS 를 켜고 정책을 두지 않는다.** 여기에 더해 `anon`·`authenticated` 의 권한을 거두고 `service_role` 에는 `select`·`insert` 만 준다 — 사이트 서버가 하는 일은 "한 건 넣기" 하나이고, `select` 는 넣을 때 도는 횟수 제한 트리거가 같은 주소의 최근 행을 세는 데 쓴다(트리거는 넣는 역할의 권한으로 돈다). 문의를 읽고 처리하는 일은 Studio 에서 한다.
 - 접근은 클라이언트 라이브러리 없이 Data API(PostgREST)에 `fetch` 로 한다. secret key(`sb_secret_…`)는 **`apikey` 헤더로만** 보낸다 — JWT 가 아니라서 `Authorization: Bearer` 에 넣지 않는다.
@@ -34,7 +35,7 @@
 
 ## 개인정보
 
-- 받는 항목은 회신에 필요한 것만: 회사·기관명, 담당자 이름, 이메일, 연락처(선택), 문의 유형, 예상 사용 인원(선택), 문의 내용. 브라우저 정보(User-Agent)는 저장하지 않는다.
+- 받는 항목은 회신에 필요한 것만: 회사·기관명, 담당자 이름, 이메일, 연락처(선택), 예상 사용 인원(선택), 문의 내용. 브라우저 정보(User-Agent)는 저장하지 않는다.
 - 접속 IP 는 **키가 있는 해시**로만 저장하고 접수 횟수 제한에만 쓴다. 키는 서버가 이미 가진 secret key 에서 용도 문자열을 붙여 만든다 — 따로 등록할 값이 없어야 제한이 빠지지 않는다.
 - 동의는 문의마다 `consented_at` 과 `notice_version` 으로 남긴다. **안내문(`inquiry.form.consent`)을 고치면 `INQUIRY_NOTICE_VERSION` 을 올린다** — 저장된 동의가 어느 문구에 대한 것인지 가려낼 수 있어야 한다.
 - 안내문의 보유 기간과 **보존 기간 작업**(`*_works_inquiries_retention.sql`, Supabase Cron)의 기간은 같은 값이다. 한쪽만 바꾸지 않는다.

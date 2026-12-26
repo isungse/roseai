@@ -2,52 +2,8 @@ import { Check } from "lucide-react";
 
 import { PRIVACY_HREF } from "@/lib/data/inquiry";
 
-import type { InquiryConsentCopy, InquiryOption } from "./copy";
-import { describedBy, fieldId, FieldNotes, type FieldText } from "./fields";
-
-interface ChoiceFieldProps {
-  field: FieldText;
-  name: string;
-  options: InquiryOption[];
-  defaultValue: string;
-}
-
-/** One required choice, drawn as chips over native radio buttons. */
-export function ChoiceField({ field, name, options, defaultValue }: ChoiceFieldProps) {
-  const id = fieldId(name);
-  return (
-    <div>
-      <p id={`${id}-label`} className="text-sm font-semibold">
-        {field.label}
-      </p>
-      <div
-        role="radiogroup"
-        aria-labelledby={`${id}-label`}
-        aria-required="true"
-        aria-invalid={field.error ? true : undefined}
-        aria-describedby={describedBy(id, field)}
-        className="mt-2 flex scroll-mt-32 flex-wrap gap-2"
-      >
-        {options.map((option) => (
-          <label
-            key={option.value}
-            className="inline-flex min-h-11 cursor-pointer items-center rounded-md border border-hair px-4 text-sm font-medium transition-colors hover:border-ink has-[:checked]:border-ink has-[:checked]:bg-ink has-[:checked]:text-paper has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-brand has-[:focus-visible]:ring-offset-2"
-          >
-            <input
-              type="radio"
-              name={name}
-              value={option.value}
-              defaultChecked={defaultValue === option.value}
-              className="sr-only"
-            />
-            {option.label}
-          </label>
-        ))}
-      </div>
-      <FieldNotes id={id} field={field} />
-    </div>
-  );
-}
+import type { InquiryConsentCopy } from "./copy";
+import { describedBy, fieldId, FieldNotes } from "./fields";
 
 interface ConsentFieldProps {
   copy: InquiryConsentCopy;

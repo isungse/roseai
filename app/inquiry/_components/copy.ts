@@ -3,7 +3,6 @@ import type { getTranslations } from "next-intl/server";
 import {
   INQUIRY_HEADCOUNTS,
   INQUIRY_MAX_LENGTH,
-  INQUIRY_TOPICS,
   type InquiryErrorCode,
   type InquiryField,
 } from "@/lib/data/inquiry";
@@ -34,7 +33,6 @@ export interface InquiryFormCopy {
     email: { label: string; hint: string };
     phone: { label: string; hint: string };
     headcount: { label: string; none: string; options: InquiryOption[] };
-    topic: { label: string; options: InquiryOption[] };
     message: { label: string; hint: string };
   };
   consent: InquiryConsentCopy;
@@ -66,13 +64,6 @@ export function inquiryFormCopy(t: Translator): InquiryFormCopy {
         options: INQUIRY_HEADCOUNTS.map(({ value, key }) => ({
           value,
           label: t(`fields.headcount.options.${key}`),
-        })),
-      },
-      topic: {
-        label: t("fields.topic.label"),
-        options: INQUIRY_TOPICS.map(({ value, key }) => ({
-          value,
-          label: t(`fields.topic.options.${key}`),
         })),
       },
       message: { label: t("fields.message.label"), hint: t("fields.message.hint") },
@@ -108,10 +99,6 @@ export function inquiryFormCopy(t: Translator): InquiryFormCopy {
         invalid: t("errors.phone.invalid"),
       },
       headcount: { invalid: t("errors.headcount.invalid") },
-      topic: {
-        required: t("errors.topic.required"),
-        invalid: t("errors.topic.invalid"),
-      },
       message: {
         required: t("errors.message.required"),
         tooLong: t("errors.message.tooLong", { max: max.message }),

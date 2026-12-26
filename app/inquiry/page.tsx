@@ -9,11 +9,6 @@ import { worksMetadata } from "@/lib/works/metadata";
 import { inquiryFormCopy } from "./_components/copy";
 import { InquiryForm } from "./_components/InquiryForm";
 
-interface InquiryStep {
-  title: string;
-  body: string;
-}
-
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("inquiry.meta");
   return {
@@ -30,47 +25,26 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function InquiryPage() {
   const t = await getTranslations("inquiry");
   const form = await getTranslations("inquiry.form");
-  const steps = t.raw("steps.items") as InquiryStep[];
 
   return (
     <section>
-      <div className="shell grid gap-12 py-16 md:py-20 lg:grid-cols-[5fr_7fr] lg:gap-16 lg:py-28">
-        <div className="lg:sticky lg:top-28 lg:self-start">
-          <p className="text-body font-semibold text-brand">{t("eyebrow")}</p>
-          <h1 className="mt-3 whitespace-pre-line text-h2 font-bold tracking-tight md:text-h1">
-            {t("title")}
-          </h1>
-          <p className="mt-5 max-w-prose text-pretty text-body text-copy md:text-body-lg">{t("lead")}</p>
-
-          <h2 className="mt-12 border-t border-hair pt-8 text-body font-semibold">
-            {t("steps.title")}
-          </h2>
-          <ol className="mt-5 flex flex-col gap-5">
-            {steps.map((step, index) => (
-              <li key={step.title} className="flex gap-4">
-                <span aria-hidden="true" className="pt-0.5 text-sm font-semibold tabular-nums text-brand">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <div>
-                  <p className="font-semibold">{step.title}</p>
-                  <p className="mt-1 text-sm text-copy">{step.body}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
+      <div className="shell py-16 md:py-20 lg:py-28">
+        <div className="mx-auto max-w-3xl">
+          <h1 className="whitespace-pre-line text-h2 font-bold tracking-tight md:text-h1">{t("title")}</h1>
+          <div className="mt-8 md:mt-10">
+            <InquiryForm
+              copy={inquiryFormCopy(form)}
+              doneActions={
+                <>
+                  <ButtonLink href="/">{form("done.home")}</ButtonLink>
+                  <ButtonLink href={TOUR_HREF} variant="secondary">
+                    {form("done.tour")}
+                  </ButtonLink>
+                </>
+              }
+            />
+          </div>
         </div>
-
-        <InquiryForm
-          copy={inquiryFormCopy(form)}
-          doneActions={
-            <>
-              <ButtonLink href="/">{form("done.home")}</ButtonLink>
-              <ButtonLink href={TOUR_HREF} variant="secondary">
-                {form("done.tour")}
-              </ButtonLink>
-            </>
-          }
-        />
       </div>
     </section>
   );

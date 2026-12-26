@@ -66,11 +66,7 @@ function useAnswerFocus(state: InquiryState) {
 
   useEffect(() => {
     if (state.status === "invalid") {
-      const invalid = formRef.current?.querySelector<HTMLElement>('[aria-invalid="true"]');
-      const control = invalid?.matches("input, textarea, select")
-        ? invalid
-        : invalid?.querySelector<HTMLElement>("input");
-      control?.focus();
+      formRef.current?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
     } else if (state.status === "failed") {
       noticeRef.current?.focus();
     } else if (state.status === "done") {
