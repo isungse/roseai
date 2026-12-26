@@ -19,8 +19,9 @@
 
 ## 메뉴에 보이기
 
-- 사이트가 방문자를 문의로 이끄는 자리 — 상단 바 버튼 · 페이지 맨 아래 밴드 · 바닥글 링크 · sitemap — 는 모두 `INQUIRY_LISTED`(`lib/data/inquiry.ts`) 하나를 따른다. 링크를 더할 때도 이 스위치를 거친다.
+- 사이트가 방문자를 문의로 이끄는 자리 — 인트로와 상단 바의 버튼 · 페이지 맨 아래 밴드 · 바닥글 링크 · sitemap — 는 모두 `INQUIRY_LISTED`(`lib/data/inquiry.ts`) 하나를 따른다. 링크를 더할 때도 이 스위치를 거친다.
 - **지금은 꺼 둔다**(2026-12-25 오너 결정). 꺼진 동안 어디에서도 `/inquiry` 로 링크하지 않고 페이지는 noindex 다. 주소를 직접 열면 페이지가 나온다 — 메뉴에 올리기 전에 저장을 시험하기 위해서다.
+- 휴대폰의 상단 바에는 투어 링크와 문의 버튼이 함께 들어갈 폭이 없다. 켜면 휴대폰에서는 문의 버튼이 그 자리를 쓴다 — 투어는 히어로 버튼과 바닥글에서 간다.
 - 저장소를 연결해 시험 문의가 저장되는 것을 확인하고, 오너가 열기로 하면 켠다.
 
 ## 저장소 (Supabase)
@@ -28,7 +29,7 @@
 - 테이블 정의는 `supabase/migrations/` 의 SQL 이고, **Supabase Studio → SQL Editor 에서 직접 실행**한다(CLI 연동 없음). 파일명은 `YYYYMMDDHHMMSS_이름.sql`.
 - 길이·선택지 제한은 세 곳이 같아야 한다: `lib/data/inquiry.ts`(입력 `maxLength`·검증) · `lib/inquiry/validate.ts` · 테이블 `check`. 하나를 바꾸면 셋을 함께 바꾼다.
 - 테이블은 **RLS 를 켜고 정책을 두지 않는다.** 여기에 더해 `anon`·`authenticated` 의 권한을 거두고 `service_role` 에는 `select`·`insert` 만 준다 — 사이트 서버가 하는 일은 "한 건 넣기" 하나이고, `select` 는 넣을 때 도는 횟수 제한 트리거가 같은 주소의 최근 행을 세는 데 쓴다(트리거는 넣는 역할의 권한으로 돈다). 문의를 읽고 처리하는 일은 Studio 에서 한다.
-- 접근은 클라이언트 라이브러리 없이 Data API(PostgREST)에 `fetch` 로 한다. secret key 는 `apikey` 와 `Authorization: Bearer` 두 헤더에 같은 값으로 보낸다(공식 클라이언트와 같은 방식).
+- 접근은 클라이언트 라이브러리 없이 Data API(PostgREST)에 `fetch` 로 한다. secret key(`sb_secret_…`)는 **`apikey` 헤더로만** 보낸다 — JWT 가 아니라서 `Authorization: Bearer` 에 넣지 않는다.
 - **로그에 문의 내용을 남기지 않는다.** PostgREST 오류의 `details` 에는 거부된 행이 그대로 들어 있으므로 `code` 와 `message` 만 기록한다.
 
 ## 개인정보

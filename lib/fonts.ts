@@ -1,11 +1,11 @@
-import { Inter, JetBrains_Mono } from "next/font/google";
+import { Inter } from "next/font/google";
 import localFont from "next/font/local";
 
 import { SUBSET_CHARS } from "@/app/fonts/subset-chars";
 import messages from "@/messages/ko.json";
 
-// Inter (the 404 headline, otherwise behind Pretendard, which already covers Latin) and JetBrains Mono
-// (small `.mono` labels) load when text uses them; preloading them on every page held back the LCP image.
+// Inter (the 404 headline, otherwise behind Pretendard, which already covers Latin) loads when text uses
+// it; preloading it on every page held back the LCP image.
 export const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
@@ -13,14 +13,18 @@ export const inter = Inter({
   preload: false,
 });
 
-export const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
+// The logo's `WORKS` is the only text in JetBrains Mono, so the file holds those five letters (1 KB; the
+// Latin set is 40 KB and every page fetched it ahead of its first picture). Any other character set in
+// `.mono` falls through to Pretendard — add it in app/fonts/subset.mjs first.
+export const jetbrainsMono = localFont({
+  src: "../app/fonts/JetBrainsMono.wordmark.woff2",
   variable: "--font-jetbrains-mono",
   display: "swap",
-  preload: false,
+  weight: "600",
+  adjustFontFallback: false,
 });
 
-// Pretendard Variable cut down to the characters the site uses (app/fonts/subset.mjs): 100 KB instead
+// Pretendard Variable cut down to the characters the site uses (app/fonts/subset.mjs): 112 KB instead
 // of 2 MB, every weight kept.
 export const pretendard = localFont({
   src: "../app/fonts/PretendardVariable.subset.woff2",

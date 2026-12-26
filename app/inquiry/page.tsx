@@ -34,15 +34,13 @@ export default async function InquiryPage() {
 
   return (
     <section>
-      <div className="grid gap-12 px-7 py-16 md:px-10 md:py-20 lg:grid-cols-[5fr_7fr] lg:gap-16 lg:py-28">
+      <div className="shell grid gap-12 py-16 md:py-20 lg:grid-cols-[5fr_7fr] lg:gap-16 lg:py-28">
         <div className="lg:sticky lg:top-28 lg:self-start">
-          <p className="mono cap text-xs font-medium tracking-[0.08em] text-brand">
-            {t("eyebrow")}
-          </p>
-          <h1 className="mt-5 whitespace-pre-line text-h2 font-bold tracking-[-0.02em] md:text-h1">
+          <p className="text-body font-semibold text-brand">{t("eyebrow")}</p>
+          <h1 className="mt-3 whitespace-pre-line text-h2 font-bold tracking-tight md:text-h1">
             {t("title")}
           </h1>
-          <p className="mt-6 max-w-prose text-body-lg text-g500">{t("lead")}</p>
+          <p className="mt-5 max-w-prose text-pretty text-body text-copy md:text-body-lg">{t("lead")}</p>
 
           <h2 className="mt-12 border-t border-hair pt-8 text-body font-semibold">
             {t("steps.title")}
@@ -50,12 +48,12 @@ export default async function InquiryPage() {
           <ol className="mt-5 flex flex-col gap-5">
             {steps.map((step, index) => (
               <li key={step.title} className="flex gap-4">
-                <span aria-hidden="true" className="mono pt-0.5 text-sm font-semibold text-brand">
+                <span aria-hidden="true" className="pt-0.5 text-sm font-semibold tabular-nums text-brand">
                   {String(index + 1).padStart(2, "0")}
                 </span>
                 <div>
                   <p className="font-semibold">{step.title}</p>
-                  <p className="mt-1 text-sm text-g500">{step.body}</p>
+                  <p className="mt-1 text-sm text-copy">{step.body}</p>
                 </div>
               </li>
             ))}

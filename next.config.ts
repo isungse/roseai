@@ -10,9 +10,14 @@ const LEGACY_PREFIXES = ["/ko/works", "/en/works", "/works", "/ko", "/en"];
 // Static demos of earlier products, unlinked since the one-page redesign.
 const LEGACY_DEMOS = ["performance", "service-desk", "workforce-monitor"];
 
+// Previews of menus the product has dropped.
+const REMOVED_PREVIEWS = ["checkin-home"];
+
 const nextConfig: NextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
+    // 85 is for the full-window intro photo; every other image uses 75.
+    qualities: [75, 85],
   },
   experimental: {
     optimizePackageImports: ["lucide-react"],
@@ -26,6 +31,11 @@ const nextConfig: NextConfig = {
       ...LEGACY_DEMOS.map((demo) => ({
         source: `/demos/${demo}/:path*`,
         destination: "/",
+        permanent: true,
+      })),
+      ...REMOVED_PREVIEWS.map((slug) => ({
+        source: `/demos/works/${slug}/:path*`,
+        destination: "/tour",
         permanent: true,
       })),
     ];

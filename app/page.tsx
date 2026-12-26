@@ -3,11 +3,12 @@ import { getTranslations } from "next-intl/server";
 
 import { worksMetadata } from "@/lib/works/metadata";
 
-import { FeatureGrid } from "./_components/FeatureGrid";
+import { CompletedDocuments } from "./_components/CompletedDocuments";
+import { CoreFeatures } from "./_components/CoreFeatures";
 import { Highlights } from "./_components/Highlights";
 import { InquiryBanner } from "./_components/InquiryBanner";
 import { TourBanner } from "./_components/TourBanner";
-import { ValueSections } from "./_components/ValueSections";
+import { Updates } from "./_components/Updates";
 import { WorksHero } from "./_components/WorksHero";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -25,10 +26,16 @@ export async function generateMetadata(): Promise<Metadata> {
 export default function HomePage() {
   return (
     <>
+      {/* After a navigation Next.js scrolls to the page's first element, or
+          stays put when that is already in view. The intro above pushes the
+          hero one screen down, so without a first element at the top of the
+          document the logo link would skip the intro or stop halfway down it. */}
+      <span aria-hidden="true" className="absolute left-0 top-0 size-px" />
       <WorksHero />
-      <ValueSections />
+      <Updates />
+      <CompletedDocuments />
+      <CoreFeatures />
       <Highlights />
-      <FeatureGrid />
       <TourBanner />
       <InquiryBanner />
     </>

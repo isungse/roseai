@@ -4,21 +4,39 @@ import Link from "next/link";
 import { INQUIRY_HREF, INQUIRY_LISTED } from "@/lib/data/inquiry";
 
 import { Logo } from "./Logo";
+import { useProductLinks } from "./useProductLinks";
 
 export function Footer() {
-  const t = useTranslations();
+  const t = useTranslations("footer");
+  const common = useTranslations("common");
+  const links = [
+    ...useProductLinks(),
+    ...(INQUIRY_LISTED ? [{ href: INQUIRY_HREF, label: common("inquiry") }] : []),
+  ];
 
   return (
-    <footer className="mono border-t border-hair px-7 py-7 text-xs text-g500 md:px-10">
-      <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-        <Logo size="sm" />
-        <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
-          {INQUIRY_LISTED && (
-            <Link href={INQUIRY_HREF} className="underline-offset-4 hover:text-ink hover:underline">
-              {t("common.inquiry")}
-            </Link>
-          )}
-          <span>{t("footer.copyright")}</span>
+    <footer className="border-t border-hair">
+      <div className="shell flex flex-col gap-6 py-10 md:py-12">
+        <div className="flex flex-col gap-1 lg:flex-row lg:items-center lg:justify-between">
+          <Logo size="sm" />
+          <nav aria-label={t("navLabel")}>
+            <ul className="flex flex-wrap gap-x-6">
+              {links.map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    className="inline-flex min-h-11 items-center text-sm font-medium text-copy hover:text-ink"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </div>
+        <div className="flex flex-col gap-1 text-sm text-g500 md:flex-row md:justify-between">
+          <p>{t("sample")}</p>
+          <p>{t("copyright")}</p>
         </div>
       </div>
     </footer>

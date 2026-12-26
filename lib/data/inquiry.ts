@@ -4,7 +4,7 @@
 export const INQUIRY_HREF = "/inquiry";
 
 /**
- * Whether the site leads visitors to the inquiry. The top bar button, the closing band, the footer link and the
+ * Whether the site leads visitors to the inquiry. The intro and top bar buttons, the closing band, the footer link and the
  * sitemap entry all follow this one switch, and the page is noindex while it is off. Off since 2026-12-25 (owner
  * decision): turn it on once the storage is connected and tested. The page still opens by its address, for testing.
  */

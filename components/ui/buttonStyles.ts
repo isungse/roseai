@@ -20,8 +20,8 @@ const SIZE: Record<ButtonSize, string> = {
 const VARIANT: Record<ButtonVariant, string> = {
   primary: "bg-brand text-paper hover:bg-ink",
   secondary: "border border-hair bg-paper text-ink hover:border-ink hover:bg-g50",
-  // On an ink panel the primary hover (ink) would disappear into the panel.
-  inverse: "bg-paper text-ink hover:bg-brand hover:text-paper",
+  // On the intro photo: a white outline, filled on hover.
+  inverse: "border border-paper text-paper hover:bg-paper hover:text-ink",
 };
 
 /** One look for every button, whether it navigates (ButtonLink) or submits. */

@@ -12,7 +12,7 @@
 
 ## Open Graph / Twitter
 
-- OG 이미지: `1200x630`, `<2MB`. 사이트 공통 이미지 `app/opengraph-image.tsx` (`next/og` ImageResponse) — 제품명·문구 옆에 홈 히어로 아트워크(`public/images/home-hero.jpg`)를 그린다. 아트워크가 없으면 글자만 그린다.
+- OG 이미지: `1200x630`, `<2MB`. 사이트 공통 이미지 `app/opengraph-image.tsx` (`next/og` ImageResponse) — 제품명·문구 옆에 공유 카드 전용 아트워크(`public/images/home-hero.jpg`)를 그린다. 아트워크가 없으면 글자만 그린다.
 - **메타데이터 병합은 얕다.** 페이지가 `openGraph` 를 직접 정하면 루트의 파일 컨벤션 이미지가 통째로 빠진다. 그래서 공통 헬퍼(`lib/works/metadata.ts`)가 `openGraph.images`·`twitter.images` 에 공유 카드(`/opengraph-image`)를 직접 넣는다 — 새 페이지도 이 헬퍼를 쓴다.
 - Satori 는 woff2 를 읽지 못하므로 한글 폰트는 `node_modules/pretendard/dist/public/static/*.otf` 를 `fs` 로 읽어 넘긴다. 이미지는 `<img src="data:…">` 로만 그린다(`next/image` 미적용).
 - `twitter.card: 'summary_large_image'`.
@@ -46,7 +46,8 @@ alternates: { canonical: path }   // "/", "/approval", "/tour" …
 
 SEO 점수의 절반은 CWV. 배포 전 확인:
 
-- LCP < 2.5s — 히어로 이미지는 `priority`, 폰트는 `display: swap` + `preload`
+- LCP < 2.5s — 페이지의 첫 이미지 하나만 먼저 받고(`loading="eager"` + `fetchPriority="high"` — 홈은 정체성 인트로 사진, 기능 상세는 히어로 화면) 나머지는 lazy. 폰트는 `display: swap` + `preload`
+- 창 전체를 채우는 사진은 브라우저가 LCP 후보에서 빼므로 그 위의 가장 큰 글자가 LCP 가 된다. **그 글자를 투명한 상태에서 나타나게 하지 않는다** — 위치만 움직인다. 투명에서 시작하면 글자가 보이는 순간까지 LCP 가 밀린다.
 - CLS < 0.1 — 모든 이미지/iframe에 명시 치수. 임베드 자리 예약
 - INP < 200ms — 무거운 클라이언트 JS 금지. Server Component 우선
 

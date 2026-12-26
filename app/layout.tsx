@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
-import { NextIntlClientProvider } from "next-intl";
 import { getTranslations } from "next-intl/server";
 
 import { Footer } from "@/components/layout/Footer";
+import { HomeOnly } from "@/components/layout/HomeOnly";
+import { IdentityIntro } from "@/components/layout/IdentityIntro";
 import { TopBar } from "@/components/layout/TopBar";
 import { WORKS_PRODUCT_NAME } from "@/lib/data/works";
 import { env } from "@/lib/env";
@@ -82,25 +83,30 @@ export default async function RootLayout({
       lang="ko"
       className={`${pretendard.variable} ${inter.variable} ${jetbrainsMono.variable}`}
     >
+      {/* No NextIntlClientProvider: every string is rendered on the server and client parts get
+          theirs as props, so the copy file stays out of each page's HTML (i18n.md). */}
       <body className="text-ink antialiased">
-        <NextIntlClientProvider>
-          {/* Static data from our own messages; `<` is escaped so no string
-              can close the script element (Next.js JSON-LD guide). */}
-          <script
-            type="application/ld+json"
-            dangerouslySetInnerHTML={{
-              __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
-            }}
-          />
-          <a href="#main" className="skip-link">
-            {t("skipToContent")}
-          </a>
-          <div className="mx-auto flex min-h-svh max-w-[1360px] flex-col bg-paper">
-            <TopBar />
-            <main id="main" className="flex flex-1 flex-col">{children}</main>
-            <Footer />
-          </div>
-        </NextIntlClientProvider>
+        {/* Static data from our own messages; `<` is escaped so no string
+            can close the script element (Next.js JSON-LD guide). */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+          }}
+        />
+        <a href="#main" className="skip-link">
+          {t("skipToContent")}
+        </a>
+        <HomeOnly>
+          <IdentityIntro />
+        </HomeOnly>
+        <div className="flex min-h-svh flex-col">
+          <TopBar />
+          <main id="main" className="flex flex-1 scroll-mt-28 flex-col md:scroll-mt-16">
+            {children}
+          </main>
+          <Footer />
+        </div>
       </body>
     </html>
   );

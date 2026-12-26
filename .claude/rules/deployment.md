@@ -52,7 +52,7 @@ Vercel Pro 배포. 도메인 `roseai.co.kr` (+ `www.roseai.co.kr` → apex 리�
 - 비밀값은 **getter** 로 정의해 lazy 평가. 모듈 import 만으로는 `throw` 하지 않고, 실제 접근 시점에 검증. 이로써 빈 값이어도 비관련 페이지 빌드는 통과 — secret 가 등록되지 않은 환경에서 unrelated 페이지가 무관한 이유로 깨지지 않음.
 - 사용처는 server-only 모듈에서만 (`lib/inquiry/*`, Server Action, `app/api/**/route.ts` 등). Server Component 에서도 import 가능하지만 비밀을 직접 렌더하지 않을 것.
 - 선택 값(알림 메일)은 없으면 `null` 을 돌려주는 getter 로 두고, 사용처가 그 기능을 건너뛴다 — 빠졌다고 빌드나 접수를 막지 않는다.
-- 같은 `server-only` 가드는 빌드 시 파일시스템을 읽는 `lib/works/images.ts` 에도 쓴다 — 비밀은 아니지만 클라이언트 번들에 `node:fs` 가 들어오는 것을 막는다.
+- 같은 `server-only` 가드는 빌드 시 파일시스템을 읽는 모듈(`lib/works/snapshots.ts`)에도 쓴다 — 비밀은 아니지만 클라이언트 번들에 `node:fs` 가 들어오는 것을 막는다.
 
 ### Vercel scope 분리 — Production / Preview / Development
 
@@ -163,6 +163,7 @@ git metadata 정리(`worktree remove`) 는 보통 성공하지만 디스크 디�
 ### `next.config.ts` 기본값
 
 - `images.formats: ["image/avif", "image/webp"]` — LCP·대역폭 개선 (SEO 가산점).
+- `images.qualities: [75, 85]` — 85 는 창 전체를 채우는 정체성 인트로 사진에만 쓴다. Next 16 은 이 목록에 없는 `quality` 를 가장 가까운 값으로 바꾸므로 목록에 먼저 넣어야 한다.
 - `experimental.optimizePackageImports: ["lucide-react"]` — 아이콘 트리셰이킹. 새 배럴-export 패키지(헤드리스 UI 킷 등) 도입 시 여기에 추가.
 - 새 옵션을 넣기 전에 Next 16 기준 stable/experimental 상태를 문서에서 확인.
 

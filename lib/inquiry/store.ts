@@ -27,11 +27,6 @@ function endpoint(): string {
   return `${serverEnv.supabaseUrl}/rest/v1/${TABLE}`;
 }
 
-function authHeaders(): Record<string, string> {
-  const key = serverEnv.supabaseSecretKey;
-  return { apikey: key, Authorization: `Bearer ${key}` };
-}
-
 /**
  * Keyed hash of the visitor's address, kept only to stop repeated automatic
  * submissions. The key is derived from the secret the server already holds,
@@ -48,7 +43,8 @@ export async function insertInquiry(inquiry: Inquiry, ipHash: string | null): Pr
   const response = await fetch(endpoint(), {
     method: "POST",
     headers: {
-      ...authHeaders(),
+      // Only here: a secret key is not a JWT, so it does not belong in `Authorization`.
+      apikey: serverEnv.supabaseSecretKey,
       "Content-Type": "application/json",
       Prefer: "return=minimal",
     },
