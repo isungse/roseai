@@ -17,7 +17,7 @@ export function ConsentField({ copy, error, defaultChecked }: ConsentFieldProps)
   return (
     <div>
       <div className="rounded-md bg-g50 p-5 text-sm text-copy">
-        <h3 className="font-semibold text-ink">{copy.title}</h3>
+        <h2 className="font-semibold text-ink">{copy.title}</h2>
         <p className="mt-2">{copy.intro}</p>
         <dl className="mt-4 grid gap-x-5 gap-y-2 sm:grid-cols-[auto_1fr]">
           {copy.items.map((item) => (
