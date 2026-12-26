@@ -1,20 +1,22 @@
 import { useTranslations } from "next-intl";
-import Image from "next/image";
 import Link from "next/link";
 
 import { WORKS_PRODUCT_NAME } from "@/lib/data/works";
-import introPhoto from "@/public/images/intro-desk.jpg";
 
-import { Logo } from "./Logo";
 import { useProductLinks } from "./useProductLinks";
 
-// `cover` fits the photo to the height on any window narrower than 16:9, so a
-// portrait phone draws it far wider than its screen.
-const PHOTO_SIZES = "(max-aspect-ratio: 16/9) 178vh, 100vw";
+// In grid order. Each class holds where that square starts (app/globals.css).
+const SQUARES = [
+  "identity-square-tl bg-paper",
+  "identity-square-tr bg-brand",
+  "identity-square-bl bg-paper",
+  "identity-square-br bg-paper",
+];
 
-// Identity intro (works spec §3.1): one photo and one sentence ahead of the
-// home page. It says who we are, so it carries no product screens, feature
-// tiles or numbers, and the page's h1 stays in the hero below.
+// Identity intro (works spec §3.1): four scattered squares gather into the
+// company mark, one sentence under it. It says who we are, so it carries no
+// product screens, feature tiles or numbers, and the page's h1 stays in the
+// hero below.
 export function IdentityIntro() {
   const t = useTranslations("works.intro");
   const links = useProductLinks();
@@ -24,25 +26,11 @@ export function IdentityIntro() {
       aria-label={t("label")}
       className="on-photo relative flex min-h-svh flex-col overflow-hidden bg-ink text-paper"
     >
-      <Image
-        src={introPhoto}
-        alt={t("imageAlt")}
-        fill
-        sizes={PHOTO_SIZES}
-        // Fills a 4K screen, where the default 75 smears hair and fabric.
-        quality={85}
-        loading="eager"
-        fetchPriority="high"
-        className="identity-photo"
-      />
-      <div aria-hidden="true" className="identity-shade absolute inset-0" />
-
-      {/* The same shell as the TopBar, so the logo and the text keep one line
-          while the page scrolls past. */}
-      <div className="shell relative flex flex-1 flex-col">
+      {/* The same shell as the TopBar, so the mark and the text keep one line
+          with the page while it scrolls past. */}
+      <div className="shell flex flex-1 flex-col">
         {/* The inquiry button joins this row once /inquiry is live. */}
-        <div className="identity-fade flex min-h-21 items-center justify-between">
-          <Logo product inverse />
+        <div className="flex min-h-21 items-center justify-end">
           <nav aria-label={t("navLabel")} className="hidden md:block">
             <ul className="flex gap-5 lg:gap-6">
               {links.map((link) => (
@@ -59,29 +47,38 @@ export function IdentityIntro() {
           </nav>
         </div>
 
-        <div className="mt-auto flex flex-wrap items-end justify-between gap-x-12 gap-y-7 pb-12 lg:pb-14">
-          <p className="identity-rise whitespace-pre-line text-identity font-bold">
-            {t("title")}
-          </p>
-          <div className="identity-fade-late ml-auto flex items-end gap-7 pb-1 lg:pb-3.5">
-            <p className="text-right">
-              <span className="block text-identity-line font-bold">
-                {t("tagline")}
+        <div className="@container my-auto py-6">
+          {/* The mark of `Logo`, sized to fill the shell. */}
+          <div
+            role="img"
+            aria-label={WORKS_PRODUCT_NAME}
+            className="flex items-center whitespace-nowrap text-identity-name font-extrabold"
+          >
+            <span className="grid size-[1.333em] shrink-0 grid-cols-2 grid-rows-2 gap-[0.055em]">
+              {SQUARES.map((square) => (
+                <span key={square} className={`identity-square ${square}`} />
+              ))}
+            </span>
+            <span className="identity-hair ml-[0.667em] h-[1.222em] w-px shrink-0 bg-paper" />
+            <span className="identity-word flex items-baseline gap-[0.444em] pl-[1.333em]">
+              <span>
+                ROSE<span className="text-brand">·AI</span>
               </span>
-              <span className="mt-1 block text-identity-name font-medium lg:mt-2">
-                {WORKS_PRODUCT_NAME}
-              </span>
-            </p>
-            <div
-              aria-hidden="true"
-              className="flex flex-col items-center gap-2.5 text-sm font-semibold"
-            >
-              <span className="relative block h-12 w-px overflow-hidden bg-paper/40">
-                <span className="identity-cue absolute inset-x-0 top-0 h-4 bg-paper" />
-              </span>
-              {t("scroll")}
-            </div>
+              <span className="mono text-[0.667em] font-semibold tracking-[0.08em]">WORKS</span>
+            </span>
           </div>
+          <p className="mt-[clamp(28px,4.6vw,68px)] text-identity font-semibold">{t("title")}</p>
+          <p className="mt-2 text-identity-line font-medium text-paper/75 lg:mt-3">{t("tagline")}</p>
+        </div>
+
+        <div
+          aria-hidden="true"
+          className="flex flex-col items-center gap-2.5 pb-6 text-sm font-semibold lg:pb-10"
+        >
+          <span className="relative block h-12 w-px overflow-hidden bg-paper/40">
+            <span className="identity-cue absolute inset-x-0 top-0 h-4 bg-paper" />
+          </span>
+          {t("scroll")}
         </div>
       </div>
     </section>
