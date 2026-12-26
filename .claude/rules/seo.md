@@ -46,8 +46,8 @@ alternates: { canonical: path }   // "/", "/approval", "/tour" …
 
 SEO 점수의 절반은 CWV. 배포 전 확인:
 
-- LCP < 2.5s — 페이지의 첫 이미지 하나만 먼저 받고(`loading="eager"` + `fetchPriority="high"` — 홈은 정체성 인트로 사진, 기능 상세는 히어로 화면) 나머지는 lazy. 폰트는 `display: swap` + `preload`
-- 창 전체를 채우는 사진은 브라우저가 LCP 후보에서 빼므로 그 위의 가장 큰 글자가 LCP 가 된다. **그 글자를 투명한 상태에서 나타나게 하지 않는다** — 위치만 움직인다. 투명에서 시작하면 글자가 보이는 순간까지 LCP 가 밀린다.
+- LCP < 2.5s — 첫 화면에 이미지가 있는 페이지는 그 첫 이미지 하나만 먼저 받고(`loading="eager"` + `fetchPriority="high"` — 기능 상세의 히어로 화면) 나머지는 lazy. 홈의 첫 화면(정체성 인트로)에는 이미지가 없다. 폰트는 `display: swap` + `preload`
+- 홈의 LCP 는 정체성 인트로의 문장이다. **첫 화면의 문장을 투명한 상태에서 나타나게 하지 않는다** — 투명에서 시작하면 글자가 보이는 순간까지 LCP 가 밀린다. 창 전체를 채우는 사진도 브라우저가 LCP 후보에서 빼므로 그 위의 글자에 같은 규칙이 적용된다.
 - CLS < 0.1 — 모든 이미지/iframe에 명시 치수. 임베드 자리 예약
 - INP < 200ms — 무거운 클라이언트 JS 금지. Server Component 우선
 

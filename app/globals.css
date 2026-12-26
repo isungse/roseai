@@ -42,16 +42,17 @@
   --text-h2--line-height: 1.2;
   --text-h3: 24px;
   --text-h3--line-height: 1.3;
-  /* Identity intro: one sentence that fills a photo on any window, so these
-     three follow the window width instead of stepping at breakpoints. */
-  --text-identity: clamp(40px, 6.4vw, 96px);
-  --text-identity--line-height: 1.14;
-  --text-identity--letter-spacing: -0.035em;
-  --text-identity-line: clamp(20px, 2.1vw, 34px);
-  --text-identity-line--line-height: 1.3;
-  --text-identity-line--letter-spacing: -0.02em;
-  --text-identity-name: clamp(14px, 1.1vw, 17px);
-  --text-identity-name--line-height: 1.5;
+  /* Identity intro: the mark fills the shell and the sentence keeps its share
+     of the window, so these three follow the width instead of stepping at
+     breakpoints. */
+  --text-identity-name: 10.4cqw;
+  --text-identity-name--line-height: 1;
+  --text-identity-name--letter-spacing: -0.02em;
+  --text-identity: clamp(22px, 3.05vw, 56px);
+  --text-identity--line-height: 1.3;
+  --text-identity--letter-spacing: -0.025em;
+  --text-identity-line: clamp(15px, 1.3vw, 19px);
+  --text-identity-line--line-height: 1.6;
   --text-body-lg: 18px;
   --text-body-lg--line-height: 1.6;
   --text-body: 16px;
@@ -105,7 +106,7 @@ body {
   outline-offset: 2px;
 }
 
-/* On the intro photo and the black band the brand ring sinks into the background. */
+/* On the black intro and the black band the brand ring sinks into the background. */
 .on-photo :focus-visible {
   outline-color: var(--color-paper);
 }
@@ -186,81 +187,59 @@ textarea:focus-visible {
   }
 
   /* Identity intro (components/layout/IdentityIntro). Everything plays once and
-     rests within 5 s, so it needs no pause control (WCAG 2.2.2). */
-  @keyframes identity-grow {
-    from { transform: scale(1); }
+     rests within 5 s, so it needs no pause control (WCAG 2.2.2). The menu and
+     the sentence are there from the first paint: the sentence is the largest
+     paint, and starting it transparent once took mobile LCP to 4.4 s.
+
+     A square starts at --x --y, turned by --r. It moves up or down on
+     `translate` and sideways on `transform`, on separate clocks, so the lower
+     two rise beside the sentence before they close in and never cross it. */
+  @keyframes identity-gather {
+    from { transform: translateX(var(--x)) rotate(var(--r)) scale(0.62); }
   }
-  @keyframes identity-rise {
-    from { transform: translateY(36px); }
+  @keyframes identity-level {
+    from { translate: 0 var(--y); }
   }
-  @keyframes identity-fade {
-    from { opacity: 0; }
+  @keyframes identity-hair {
+    from { transform: scaleY(0); }
+  }
+  @keyframes identity-word {
+    from { opacity: 0; transform: translateX(-0.35em); }
   }
   @keyframes identity-cue {
     from { transform: translateY(-16px); }
     to { transform: translateY(48px); }
   }
-  .identity-photo {
-    object-fit: cover;
-    /* Keeps the head and back of the person in frame at every width. */
-    object-position: 72% 50%;
-    transform: scale(1.05);
-    animation: identity-grow 5s var(--default-transition-timing-function) both;
+  .identity-square {
+    animation:
+      identity-gather 1000ms cubic-bezier(0.75, 0, 0.2, 1) var(--wait) both,
+      identity-level 700ms cubic-bezier(0.4, 0, 0.2, 1) var(--wait) both;
   }
-  /* The sentence moves but never fades in. Browsers leave a photo that fills
-     the window out of LCP, which makes the sentence the largest paint, and
-     starting it transparent took mobile LCP from 0.9 s to 4.4 s. */
-  .identity-rise {
-    animation: identity-rise 1100ms var(--default-transition-timing-function) both;
+  .identity-square-tl { --x: 3vw; --y: -26svh; --r: -32deg; --wait: 0ms; }
+  .identity-square-bl { --x: 62vw; --y: 30svh; --r: 18deg; --wait: 60ms; }
+  .identity-square-br { --x: 76vw; --y: 22svh; --r: -26deg; --wait: 120ms; }
+  .identity-square-tr { --x: 66vw; --y: -20svh; --r: 24deg; --wait: 180ms; }
+  @media (min-width: 768px) {
+    .identity-square-bl { --x: 32vw; }
+    .identity-square-br { --x: min(68vw, 2200px); }
+    .identity-square-tr { --x: min(66vw, 2100px); }
   }
-  .identity-fade {
-    animation: identity-fade 1200ms var(--default-transition-timing-function) 200ms both;
+  /* A short window has little room between the menu and the mark. */
+  @media (max-height: 800px) {
+    .identity-square-tl { --y: -14svh; }
+    .identity-square-tr { --y: -8svh; }
   }
-  .identity-fade-late {
-    animation: identity-fade 1400ms var(--default-transition-timing-function) 1300ms both;
+  @media (max-height: 480px) {
+    .identity-square-tl,
+    .identity-square-tr { --y: 0svh; }
+  }
+  .identity-hair {
+    animation: identity-hair 400ms cubic-bezier(0.16, 1, 0.3, 1) 1000ms both;
+  }
+  .identity-word {
+    animation: identity-word 500ms cubic-bezier(0.16, 1, 0.3, 1) 1000ms both;
   }
   .identity-cue {
     animation: identity-cue 2400ms ease-in-out 2;
-  }
-  /* Two shades hold white text above 4.5:1 and leave the rest of the photo as
-     bright as it is: a band behind the menu row, where the sky is brightest,
-     and a rise from the bottom that fades out just above the sentence. The
-     stops are in px because the text keeps its height while the window grows;
-     sized in percent they darkened most of a phone. `min()` only takes over on
-     short windows. */
-  .identity-shade {
-    --top-shade: linear-gradient(
-      180deg,
-      --alpha(var(--color-ink) / 62%),
-      --alpha(var(--color-ink) / 58%) 52px,
-      --alpha(var(--color-ink) / 44%) 80px,
-      --alpha(var(--color-ink) / 24%) 112px,
-      --alpha(var(--color-ink) / 9%) 146px,
-      transparent 188px
-    );
-    background:
-      var(--top-shade),
-      linear-gradient(
-        0deg,
-        --alpha(var(--color-ink) / 70%),
-        --alpha(var(--color-ink) / 56%) 250px,
-        --alpha(var(--color-ink) / 34%) 316px,
-        --alpha(var(--color-ink) / 12%) 379px,
-        transparent 440px
-      );
-  }
-  @media (min-width: 768px) {
-    .identity-shade {
-      background:
-        var(--top-shade),
-        linear-gradient(
-          0deg,
-          --alpha(var(--color-ink) / 66%),
-          --alpha(var(--color-ink) / 46%) min(32%, 290px),
-          --alpha(var(--color-ink) / 28%) min(42%, 385px),
-          --alpha(var(--color-ink) / 10%) min(52%, 474px),
-          transparent min(62%, 560px)
-        );
-    }
   }
 }
