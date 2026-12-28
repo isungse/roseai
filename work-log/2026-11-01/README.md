@@ -1,6 +1,6 @@
 # 2026년 11월 1일 서비스 소개 페이지 개선
 
-> 2026-12-25: 오너 요청으로 이 기록에서 고객사의 실명을 지우고 `(고객사 이름)` 으로 적었다. 나머지는 당시 기록 그대로다.
+> 2026-12-25: 오너 요청으로 이 기록에서 고객사의 실명을 지우고 `(고객사 이름)` 으로 적었다. 2026-12-28: 업종을 가리키는 말도 지우거나 `(업종)` 으로 적었다. 나머지는 당시 기록 그대로다.
 
 ## 요청과 반영 범위
 
@@ -33,10 +33,10 @@
 | `works.values.collab.eyebrow` | 없음 | 소통과 협업 |
 | `works.values.flow.title` | 업무 흐름 | 기안부터 요청 처리까지\n업무의 흐름을 연결합니다 |
 | `works.values.flow.eyebrow` | 없음 | 업무 흐름 |
-| `works.values.hr.title` | 인사·행정·보안 | 교대근무와 인사 업무를\n병원에 맞게 관리합니다 |
+| `works.values.hr.title` | 인사·행정·보안 | 교대근무와 인사 업무를\n(업종)에 맞게 관리합니다 |
 | `works.values.hr.eyebrow` | 없음 | 인사·행정·보안 |
 | `works.grid.eyebrow` | 전체 기능 | 주요 기능 |
-| `works.grid.title` | 메뉴 그대로, 전부 보여 드립니다 | 병원에 필요한 핵심 기능을 한곳에 |
+| `works.grid.title` | 메뉴 그대로, 전부 보여 드립니다 | (업종)에 필요한 핵심 기능을 한곳에 |
 | `works.grid.lead` | 제품 사이드바 순서 그대로입니다. 핵심 기능은 상세 페이지로, 나머지는 화면 미리보기로 이어집니다. | 매일 쓰는 다섯 가지 기능부터 살펴보세요. 실제 화면과 함께 자세히 소개합니다. |
 | `works.grid.previous` | 없음 | 이전 기능 보기 |
 | `works.grid.next` | 없음 | 다음 기능 보기 |
@@ -128,11 +128,11 @@
 - 브랜치 `fix/feature-tabs-label-in-name`, 커밋 `2a673d8` → [PR #4](https://github.com/isungse/roseai/pull/4). 체크 3개 통과, 머지 가능 상태.
 - 오너 「머지 진행」 → merge commit `a8c8a18`(2026-11-01). Vercel 운영 배포 성공 뒤 운영 `/approval` 데스크톱 Lighthouse 13.6.0: 접근성 100, `label-content-name-mismatch` 통과(0건), 실패 감사 0. 운영 HTML의 탭 버튼에 `aria-label` 없음 확인.
 
-## 후속 세션 — 문구의 「병원」을 「회사」로 (PR #6)
+## 후속 세션 — 문구에서 업종을 가리키는 말을 「회사」로 (PR #6)
 
 ### 요청과 범위
 
-오너 요청 「병원 이라는 단어 대신 회사로 모두 변경 하세요」(2026-11-01). 사이트 문구에서 고객을 가리키는 일반 명사 「병원」을 전부 「회사」로 바꿨다. 실명 「(고객사 이름)」은 고유명사라 그대로 두었고(3곳), 제품 화면 이미지·스냅샷 속 글자는 손대지 않았다. `content.md`에 이 원칙을 적었고, 홈페이지 `CLAUDE.md`의 "병원 그룹웨어"도 "그룹웨어"로 고쳤다.
+오너 요청(2026-11-01)으로 사이트 문구에서 고객을 가리키는 일반 명사를 전부 「회사」로 바꿨다. 실명 「(고객사 이름)」은 고유명사라 그대로 두었고(3곳), 제품 화면 이미지·스냅샷 속 글자는 손대지 않았다. `content.md`에 이 원칙을 적었고, 홈페이지 `CLAUDE.md`의 "(업종) 그룹웨어"도 "그룹웨어"로 고쳤다.
 
 ### 변경 문구 전문
 
@@ -140,18 +140,18 @@
 
 | 키 | 변경 전 | 반영 문구 |
 |---|---|---|
-| `meta.title` | ROSE-AI WORKS — 병원이 매일 쓰는 올인원 그룹웨어 | ROSE-AI WORKS — 회사가 매일 쓰는 올인원 그룹웨어 |
-| `meta.description` | …하나로 묶은 병원 그룹웨어 ROSE-AI WORKS. (고객사 이름)에서… | …하나로 묶은 회사 그룹웨어 ROSE-AI WORKS. (고객사 이름)에서… |
-| `works.meta.home.title` | 병원이 매일 쓰는 올인원 그룹웨어 | 회사가 매일 쓰는 올인원 그룹웨어 |
-| `works.hero.eyebrow` | 병원 그룹웨어 | 회사 그룹웨어 |
-| `works.hero.title` | 병원이 매일 쓰는 그룹웨어,\nROSE-AI WORKS | 회사가 매일 쓰는 그룹웨어,\nROSE-AI WORKS |
-| `works.values.hr.title` | 교대근무와 인사 업무를\n병원에 맞게 관리합니다 | 교대근무와 인사 업무를\n회사에 맞게 관리합니다 |
-| `works.highlights.proven.body` | 병원 현장에서 실제로 운영 중인 그룹웨어입니다. … 병원이 매일 부딪히는 요구를… | 회사 현장에서 실제로 운영 중인 그룹웨어입니다. … 회사가 매일 부딪히는 요구를… |
-| `works.grid.title` | 병원에 필요한 핵심 기능을 한곳에 | 회사에 필요한 핵심 기능을 한곳에 |
-| `works.menu.items.companies.blurb` | 회사 기본 정보와 소속 병원 관리. | 회사 기본 정보와 소속 회사 관리. |
-| `works.meta.approval.description` | …보존 연한까지 병원 전자결재의 전 과정을… | …보존 연한까지 회사 전자결재의 전 과정을… |
-| `works.meta.attendance.description` | …지각·외근 처리 흐름. 병원 근태를 한 화면에… | …지각·외근 처리 흐름. 회사 근태를 한 화면에… |
-| `works.meta.board.description` | …게시판별 관리자 권한. 병원 공지와 부서 소통을… | …게시판별 관리자 권한. 회사 공지와 부서 소통을… |
+| `meta.title` | ROSE-AI WORKS — (업종)이 매일 쓰는 올인원 그룹웨어 | ROSE-AI WORKS — 회사가 매일 쓰는 올인원 그룹웨어 |
+| `meta.description` | …하나로 묶은 (업종) 그룹웨어 ROSE-AI WORKS. (고객사 이름)에서… | …하나로 묶은 회사 그룹웨어 ROSE-AI WORKS. (고객사 이름)에서… |
+| `works.meta.home.title` | (업종)이 매일 쓰는 올인원 그룹웨어 | 회사가 매일 쓰는 올인원 그룹웨어 |
+| `works.hero.eyebrow` | (업종) 그룹웨어 | 회사 그룹웨어 |
+| `works.hero.title` | (업종)이 매일 쓰는 그룹웨어,\nROSE-AI WORKS | 회사가 매일 쓰는 그룹웨어,\nROSE-AI WORKS |
+| `works.values.hr.title` | 교대근무와 인사 업무를\n(업종)에 맞게 관리합니다 | 교대근무와 인사 업무를\n회사에 맞게 관리합니다 |
+| `works.highlights.proven.body` | (업종) 현장에서 실제로 운영 중인 그룹웨어입니다. … (업종)이 매일 부딪히는 요구를… | 회사 현장에서 실제로 운영 중인 그룹웨어입니다. … 회사가 매일 부딪히는 요구를… |
+| `works.grid.title` | (업종)에 필요한 핵심 기능을 한곳에 | 회사에 필요한 핵심 기능을 한곳에 |
+| `works.menu.items.companies.blurb` | 회사 기본 정보와 소속 (업종) 관리. | 회사 기본 정보와 소속 회사 관리. |
+| `works.meta.approval.description` | …보존 연한까지 (업종) 전자결재의 전 과정을… | …보존 연한까지 회사 전자결재의 전 과정을… |
+| `works.meta.attendance.description` | …지각·외근 처리 흐름. (업종) 근태를 한 화면에… | …지각·외근 처리 흐름. 회사 근태를 한 화면에… |
+| `works.meta.board.description` | …게시판별 관리자 권한. (업종) 공지와 부서 소통을… | …게시판별 관리자 권한. 회사 공지와 부서 소통을… |
 
 그대로 둔 것: `meta.description`·`works.hero.lead`의 「(고객사 이름)에서 실제 운영 중인」, `works.highlights.proven.title` 「(고객사 이름)이 매일 쓰는 제품」.
 

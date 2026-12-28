@@ -1233,7 +1233,7 @@ _Korean strings_
     "workforcePlanner": {
       "title": "Workforce Planner",
       "em": "인력 운영 관제 — People Control Plane",
-      "desc": "임상·운영 스태프의 시프트 단위 가시성을 제공합니다. 인력이 부족해질 구간을 예측하고 로스터를 재배치하며, 매니저가 인지하기 전에 가장 작은 개입으로 커버리지를 복원합니다."
+      "desc": "운영 스태프의 시프트 단위 가시성을 제공합니다. 인력이 부족해질 구간을 예측하고 로스터를 재배치하며, 매니저가 인지하기 전에 가장 작은 개입으로 커버리지를 복원합니다."
     },
     "groupware": {
       "title": "Groupware",
@@ -1324,7 +1324,7 @@ _English strings_
     "workforcePlanner": {
       "title": "Workforce Planner",
       "em": "People Control Plane",
-      "desc": "Shift-level visibility across clinical and operational staff. Predicts short-handed windows, rebalances rosters, and surfaces the smallest possible intervention to restore coverage — typically before a manager notices."
+      "desc": "Shift-level visibility across operational staff. Predicts short-handed windows, rebalances rosters, and surfaces the smallest possible intervention to restore coverage — typically before a manager notices."
     },
     "groupware": {
       "title": "Groupware",
