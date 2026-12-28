@@ -645,7 +645,7 @@ button.dashboard-shortcut { font-family: inherit; cursor: pointer; }
   .lv-sum__warn svg { display: none; }
   .lv-card { display: none; }
 }
-.ws-page { --ws-day-col: 30px; --ws-row-h: 26px; --ws-emp-col: 82px; --ws-title-col: 96px; --ws-name-col: 76px; --ws-sum-col: 40px; --ws-panel-w: 300px; --ws-control-h: 36px; --ws-tbl-dept-col: 200px; --ws-tbl-status-col: 96px; --ws-tbl-num-col: 88px; --ws-tbl-names-col: 240px; --ws-tbl-date-col: 160px; --ws-tbl-when-col: 200px; --ws-tbl-emp-no-col: 120px; --ws-tbl-person-col: 96px; --ws-tbl-hospital-col: 140px; --ws-tbl-period-col: 230px; --ws-tbl-days-col: 72px; --ws-text-w: 180px; --ws-cell-control-h: 30px; --ws-code-order-w: 64px; --ws-code-color-w: 92px; --ws-period-date-w: 160px; --ws-period-weekday-w: 52px; --ws-period-week-w: 300px; --ws-red-fg: var(--color-danger); --ws-blue-fg: var(--tag-fg-0); --ws-saturday-bg: var(--tag-bg-0); --ws-holiday-bg: var(--tag-bg-5); --ws-blue-bg: var(--tag-bg-0); --ws-line: var(--color-border-gridline); --ws-line-strong: var(--color-border-form); --ws-line-divider: var(--color-border-gridline); max-width: var(--content-max-width); }
+.ws-page { --ws-day-col: 30px; --ws-row-h: 26px; --ws-emp-col: 82px; --ws-title-col: 96px; --ws-name-col: 76px; --ws-sum-col: 40px; --ws-panel-w: 300px; --ws-control-h: 36px; --ws-tbl-dept-col: 200px; --ws-tbl-status-col: 96px; --ws-tbl-num-col: 88px; --ws-tbl-names-col: 240px; --ws-tbl-date-col: 160px; --ws-tbl-when-col: 200px; --ws-tbl-emp-no-col: 120px; --ws-tbl-person-col: 96px; --ws-tbl-company-col: 140px; --ws-tbl-period-col: 230px; --ws-tbl-days-col: 72px; --ws-text-w: 180px; --ws-cell-control-h: 30px; --ws-code-order-w: 64px; --ws-code-color-w: 92px; --ws-period-date-w: 160px; --ws-period-weekday-w: 52px; --ws-period-week-w: 300px; --ws-red-fg: var(--color-danger); --ws-blue-fg: var(--tag-fg-0); --ws-saturday-bg: var(--tag-bg-0); --ws-holiday-bg: var(--tag-bg-5); --ws-blue-bg: var(--tag-bg-0); --ws-line: var(--color-border-gridline); --ws-line-strong: var(--color-border-form); --ws-line-divider: var(--color-border-gridline); max-width: var(--content-max-width); }
 .ws-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-4); margin-bottom: var(--space-4); }
 .ws-head__title { display: inline-flex; align-items: center; gap: var(--space-2); margin: 0px; font-size: var(--text-xl); font-weight: var(--weight-semibold); color: var(--color-text); line-height: var(--leading-tight); }
 .ws-head__title svg { color: var(--color-text-secondary); }
@@ -816,14 +816,14 @@ button.dashboard-shortcut { font-family: inherit; cursor: pointer; }
 .ws-muted { color: var(--color-text-muted); }
 .ws-assign-form { display: grid; grid-template-columns: minmax(200px, 280px) minmax(240px, 420px) auto; gap: var(--space-3); align-items: end; max-width: var(--admin-form-max-width); }
 .ws-assign-form > .ws-btn { justify-self: start; }
-.ws-assign-form > :is(.ws-field--hospital, .ws-field--category, .ws-field--dept) .ws-select { width: 100%; min-width: 0px; }
+.ws-assign-form > :is(.ws-field--company, .ws-field--category, .ws-field--dept) .ws-select { width: 100%; min-width: 0px; }
 .ws-link-form { justify-content: start; }
 @media (min-width: 1101px) {
-  .ws-assign-form:has(> :is(.ws-field--hospital, .ws-field--category)) { grid-template-columns: minmax(160px, 220px) minmax(200px, 280px) minmax(240px, 420px) auto; }
-  .ws-assign-form:has(> .ws-field--hospital):has(> .ws-field--category) { grid-template-columns: minmax(160px, 220px) minmax(140px, 200px) minmax(200px, 280px) minmax(240px, 420px) auto; }
+  .ws-assign-form:has(> :is(.ws-field--company, .ws-field--category)) { grid-template-columns: minmax(160px, 220px) minmax(200px, 280px) minmax(240px, 420px) auto; }
+  .ws-assign-form:has(> .ws-field--company):has(> .ws-field--category) { grid-template-columns: minmax(160px, 220px) minmax(140px, 200px) minmax(200px, 280px) minmax(240px, 420px) auto; }
   .ws-link-form { grid-template-columns: minmax(200px, 280px) auto auto; }
-  .ws-link-form:has(> :is(.ws-field--hospital, .ws-field--category)) { grid-template-columns: minmax(160px, 220px) minmax(200px, 280px) auto auto; }
-  .ws-link-form:has(> .ws-field--hospital):has(> .ws-field--category) { grid-template-columns: minmax(160px, 220px) minmax(140px, 200px) minmax(200px, 280px) auto auto; }
+  .ws-link-form:has(> :is(.ws-field--company, .ws-field--category)) { grid-template-columns: minmax(160px, 220px) minmax(200px, 280px) auto auto; }
+  .ws-link-form:has(> .ws-field--company):has(> .ws-field--category) { grid-template-columns: minmax(160px, 220px) minmax(140px, 200px) minmax(200px, 280px) auto auto; }
 }
 .ws-field--inline { display: inline-flex; align-items: center; gap: var(--space-2); }
 .ws-field label, .ws-field__label { display: block; margin-bottom: var(--space-1); font-size: var(--text-sm); color: var(--color-text-secondary); }
@@ -889,7 +889,7 @@ button.ws-link { padding: 0px; font: inherit; white-space: nowrap; background: n
 }
 .ws-table col.ws-col-emp-no { width: var(--ws-tbl-emp-no-col); }
 .ws-table col.ws-col-person { width: var(--ws-tbl-person-col); }
-.ws-table col.ws-col-hospital { width: var(--ws-tbl-hospital-col); }
+.ws-table col.ws-col-company { width: var(--ws-tbl-company-col); }
 .ws-table col.ws-col-period { width: var(--ws-tbl-period-col); }
 .ws-table col.ws-col-days { width: var(--ws-tbl-days-col); }
 .ws-text { width: var(--ws-text-w); max-width: 100%; height: var(--ws-control-h); box-sizing: border-box; padding: 0 var(--space-3); font-style: inherit; font-variant: inherit; font-weight: inherit; font-stretch: inherit; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; font-size: var(--text-md); color: var(--color-text); background: var(--color-bg-card); border: 1px solid var(--color-border); border-radius: var(--radius-sm); }
