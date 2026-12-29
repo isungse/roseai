@@ -4,6 +4,7 @@ import path from "node:path";
 
 import { getTranslations } from "next-intl/server";
 import { ImageResponse } from "next/og";
+import sharp from "sharp";
 
 import { WORKS_PRODUCT_NAME } from "@/lib/data/works";
 
@@ -29,11 +30,14 @@ function font(file: string) {
 }
 
 // The share card reuses the hero artwork when it is published (spec §10);
-// without it the card is text only.
+// without it the card is text only. The artwork is resized here to the exact
+// size it is drawn at: left to the renderer, the downscaling depends on the
+// version of next/og and can come out jagged.
 async function artwork(): Promise<string | null> {
   const file = path.join(process.cwd(), "public/images/home-hero.jpg");
   if (!existsSync(file)) return null;
-  return `data:image/jpeg;base64,${(await readFile(file)).toString("base64")}`;
+  const sized = await sharp(file).resize(ART.width, ART.height).png().toBuffer();
+  return `data:image/png;base64,${sized.toString("base64")}`;
 }
 
 // Shared by every route: the root segment's image cascades to nested segments.
