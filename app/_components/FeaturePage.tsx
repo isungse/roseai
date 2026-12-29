@@ -4,6 +4,7 @@ import Link from "next/link";
 import { tourMenuHref, type WorksFeature } from "@/lib/data/works";
 
 import { CompletedDocuments } from "./CompletedDocuments";
+import { InquiryBanner } from "./InquiryBanner";
 import { NoteList } from "./NoteList";
 import { OtherFeatures } from "./OtherFeatures";
 import { ScreenPicture } from "./ScreenPicture";
@@ -75,6 +76,7 @@ export function FeaturePage({ feature }: FeaturePageProps) {
       {feature.slug === "approval" && <CompletedDocuments />}
 
       <OtherFeatures current={feature.slug} />
+      <InquiryBanner />
     </>
   );
 }

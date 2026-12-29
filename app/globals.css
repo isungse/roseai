@@ -22,6 +22,11 @@
   --font-mono: var(--font-jetbrains-mono), var(--font-pretendard),
     ui-monospace, monospace;
   --font-display: var(--font-inter), var(--font-pretendard), sans-serif;
+  /* Text a visitor types can be any Hangul syllable, while Pretendard is cut
+     down to the site's own copy. Form controls use the system UI font so a
+     typed word never mixes two typefaces. */
+  --font-input: system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic",
+    sans-serif;
 
   /* Type scale from design-system.md "타이포그래피". Declared here so pages
      use `text-h1` … `text-body-lg` instead of ad-hoc clamp() values. */

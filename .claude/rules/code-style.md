@@ -10,19 +10,22 @@ app/                     # 한국어 고정 — 로케일 세그먼트 없음 (i
   page.tsx               # 홈
   [feature]/page.tsx     # 기능 상세 (generateStaticParams + dynamicParams = false)
   tour/page.tsx          # 전체 메뉴 투어
+  inquiry/               # 1:1 도입 문의 — page.tsx · actions.ts(Server Action) · _components/
   _components/           # 홈·상세·투어가 함께 쓰는 페이지 컴포넌트
   fonts/                 # Pretendard 서브셋(생성물) + 생성 스크립트 subset.mjs (design-system.md)
   not-found.tsx · opengraph-image.tsx · sitemap.ts · robots.ts
 components/
-  ui/                    # 원자 단위 (ButtonLink, RevealText…)
+  ui/                    # 원자 단위 (ButtonLink, buttonStyles, RevealText…)
   layout/                # TopBar, NavLink, Logo, Footer, 홈 첫 화면(IdentityIntro · HomeOnly)
 lib/
-  data/                  # 번역 불변 데이터 상수와 경로 헬퍼 (works.ts)
+  data/                  # 번역 불변 데이터 상수와 경로 헬퍼 (works.ts, inquiry.ts)
   works/                 # 화면 그림(pictures.ts) · 투어 스냅샷 주소(snapshots.ts) · metadata.ts
-  env.ts · fonts.ts · utils.ts
+  inquiry/               # 문의 검증(validate.ts) · 저장(store.ts) · 알림(notify.ts) — inquiry.md
+  env.ts · env.server.ts · fonts.ts · utils.ts
 i18n/request.ts          # next-intl 요청 설정 (locale 고정)
 messages/ko.json         # 메시지 파일 하나
 public/                  # 정적 에셋 (images/works, demos/works)
+supabase/migrations/     # 문의 저장 테이블 SQL — Supabase Studio 에서 직접 실행 (inquiry.md)
 ```
 
 원칙:
@@ -71,6 +74,7 @@ public/                  # 정적 에셋 (images/works, demos/works)
 | `DocumentTabs` | Client — 활성 탭, 방향키, 펼침. 문서 그림은 서버에서 만들어 props 로 받는다 |
 | `CoreFeatureList` | Client — 포인터·포커스가 놓인 기능의 미리보기. 그림은 서버에서 만들어 props 로 받는다 |
 | `TourExplorer` | Client — URL에서 화면과 기기를 파생(`useSearchParams`, 페이지의 `Suspense` 유지) |
+| `InquiryForm` | Client — 제출 결과에 따라 오류·안내·완료 화면을 바꾼다. 문구는 서버 페이지가 풀어 `copy` 로, 완료 뒤 링크는 `doneActions`(서버 렌더)로 내려준다 |
 | `ScreenPicture`·`ScreenTile` 과 그 밖의 섹션 | Server — `useTranslations` 로 문자열을 해석해 렌더 |
 | `RevealText` | Server-safe 순수 컴포넌트 — 단어를 `--i` 인덱스 span 으로 분해만 하고 애니메이션은 CSS (`.word-in`) 가 담당 |
 
@@ -101,6 +105,16 @@ public/                  # 정적 에셋 (images/works, demos/works)
 
 - **`app/page.tsx` 는 문서 맨 위에 놓인 1px 요소로 시작한다. 지우지 않는다.** Next 라우터는 이동 뒤 페이지의 첫 요소로 스크롤하고, 그 요소가 이미 보이면 움직이지 않는다. 인트로가 레이아웃에 있어 히어로가 한 화면 아래로 밀리므로, 이 요소가 없으면 로고로 홈에 왔을 때 인트로를 건너뛰거나 중간에 멈춘다.
 - 레이아웃의 이미지는 `<img>` 가 아니라 `next/image` 로 그린다. 서버가 그린 `<img>` 는 React 가 preload 로 알리므로, 그 이미지를 보여 주지 않는 페이지도 내려받는다.
+
+### 폼과 Server Action
+
+- 폼은 Server Action 하나로 만들고 **들어오는 길을 둘** 둔다 (Next 가이드 `forms.md`).
+  - JavaScript 가 없으면 `<form action={formAction}>`(`useActionState`)이 같은 주소로 POST 하고, 서버가 결과 화면을 다시 그린다. 이때 액션이 돌려준 입력값을 `defaultValue` 로 넣는다.
+  - JavaScript 가 있으면 `onSubmit` 에서 기본 제출을 막고 액션을 직접 호출한다(`useTransition`). React 는 폼 액션이 끝나면 비제어 입력을 비우는데, 직접 호출하면 비우지 않으므로 방문자가 적은 값이 그대로 남는다. 요청이 서버에 닿지 못한 경우(오프라인·배포 교체)도 `catch` 로 받아 오류 페이지 대신 안내 문구로 바꾼다.
+- **검증은 서버 한 곳**에서 한다. 폼에는 `noValidate` 를 두고, 액션이 필드별 오류 코드를 돌려준다 — 브라우저마다 다른 기본 말풍선 대신 사이트 문구로 안내하고, 규칙이 두 곳에서 어긋나지 않게 한다.
+- 액션의 첫 인자(이전 상태)는 브라우저를 거쳐 오는 값이다. 믿지 않고, 판단에 쓰지 않는다.
+- `"use server"` 파일에서 **export 한 함수는 전부 공개 엔드포인트**다. 액션만 export 하고 헬퍼는 파일 안에 두거나 `lib/` 로 옮긴다.
+- 클라이언트 폼에서 `lib/data/works.ts` 를 import 하지 않는다 — 메뉴 아이콘이 통째로 딸려 온다. 필요한 링크는 서버에서 렌더해 props 로 넘긴다.
 
 ### 리스트 렌더의 key
 

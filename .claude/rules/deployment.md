@@ -23,9 +23,11 @@ Vercel Pro 배포. 도메인 `roseai.co.kr` (+ `www.roseai.co.kr` → apex 리�
 | `NEXT_PUBLIC_PLAUSIBLE_DOMAIN`         | Prod         | Plausible (선택)                                                                                     |
 | `REVALIDATE_TOKEN`                     | All (서버)   | On-demand ISR secret                                                                                 |
 | `VERCEL_ENV`                           | Vercel 자동  | `app/robots.ts` 가 `production` 일 때만 크롤링을 허용한다. 직접 등록하지 않는다                      |
+| `NEXT_PUBLIC_SUPABASE_URL`             | All (서버)   | 1:1 문의를 저장하는 Supabase 프로젝트 주소. 서버에서만 읽는다 (`inquiry.md`)                         |
+| `SUPABASE_SECRET_KEY`                  | All (서버)   | 위 프로젝트의 secret key. 문의 저장에 쓴다(횟수 제한은 테이블이 건다)                                          |
+| `RESEND_API_KEY` · `INQUIRY_NOTIFY_FROM` · `INQUIRY_NOTIFY_TO` | All (서버, 선택) | 문의 알림 메일. 셋이 모두 있을 때만 보낸다                                    |
 
-문의 폼(`/api/contact`, Supabase `contact_inquiries`)은 제거되었다 — 사이트에는 더 이상 서버 비밀값이 없다. Vercel 에 남아 있는
-`NEXT_PUBLIC_SUPABASE_URL` · `SUPABASE_SECRET_KEY` · `IP_HASH_SECRET` 은 사용처가 없으므로 지워도 된다.
+1:1 문의의 저장·알림·운영 절차는 `inquiry.md` 에 있다. `IP_HASH_SECRET` 은 쓰지 않는다 — Vercel 에 남아 있으면 지워도 된다.
 
 규칙:
 
@@ -42,13 +44,14 @@ Vercel Pro 배포. 도메인 `roseai.co.kr` (+ `www.roseai.co.kr` → apex 리�
 - 선택(optional) 변수는 이 패턴을 쓰지 않는다 — 기본값이 있거나 런타임에 분기 처리.
 - **사용처 없는 키는 `required` 로 두지 않는다** — 실제 컴포넌트/유틸에서 import 되지 않는 env 는 추가하지 말고, 추가했다가 더는 안 쓰면 정리한다. "보험용 required" 는 빌드 실패만 만들고 보호 효과 없음.
 
-### 서버 전용 비밀값은 `lib/env.server.ts` 경유 (현재 사용처 없음)
+### 서버 전용 비밀값은 `lib/env.server.ts` 경유
 
-**서버에서만 읽혀야 하는 비밀값**이 다시 생기면 `lib/env.ts` 와 분리된 `lib/env.server.ts` 에 둔다 (문의 폼 제거 전의 구현은 git 이력에 있다). 두 가지 안전장치:
+**서버에서만 읽혀야 하는 비밀값**은 `lib/env.ts` 와 분리된 `lib/env.server.ts` 에 둔다 (현재 사용처: 1:1 문의). 두 가지 안전장치:
 
 - 파일 상단에 `import "server-only"` — 클라이언트 번들이 이 모듈을 import 하면 빌드가 즉시 실패. 비밀이 브라우저로 새는 것을 컴파일 타임에 차단.
 - 비밀값은 **getter** 로 정의해 lazy 평가. 모듈 import 만으로는 `throw` 하지 않고, 실제 접근 시점에 검증. 이로써 빈 값이어도 비관련 페이지 빌드는 통과 — secret 가 등록되지 않은 환경에서 unrelated 페이지가 무관한 이유로 깨지지 않음.
-- 사용처는 server-only 모듈에서만 (`app/api/**/route.ts` 등). Server Component 에서도 import 가능하지만 비밀을 직접 렌더하지 않을 것.
+- 사용처는 server-only 모듈에서만 (`lib/inquiry/*`, Server Action, `app/api/**/route.ts` 등). Server Component 에서도 import 가능하지만 비밀을 직접 렌더하지 않을 것.
+- 선택 값(알림 메일)은 없으면 `null` 을 돌려주는 getter 로 두고, 사용처가 그 기능을 건너뛴다 — 빠졌다고 빌드나 접수를 막지 않는다.
 - 같은 `server-only` 가드는 빌드 시 파일시스템을 읽는 모듈(`lib/works/snapshots.ts`)에도 쓴다 — 비밀은 아니지만 클라이언트 번들에 `node:fs` 가 들어오는 것을 막는다.
 
 ### Vercel scope 분리 — Production / Preview / Development
@@ -201,7 +204,8 @@ dev 서버가 망가지는 특징적 증상이 있다. **첫 요청은 정상 �
 - [ ] Lighthouse 모바일 Performance ≥ 90 · SEO / A11y ≥ 95 (Preview 에서 측정 — SEO 는 프리뷰 차단 두 항목 `is-crawlable`·`robots-txt` 를 빼고 본다)
 - [ ] 새 환경변수가 Vercel Preview·Prod 양쪽에 등록됨
 - [ ] OG 프리뷰 (Slack/카톡) 로 최종 이미지 확인
-- [ ] 공개 페이지 모두 200 응답 (`/`, 기능 상세, `/tour`, sitemap, robots), 옛 주소는 308 한 번
+- [ ] 공개 페이지 모두 200 응답 (`/`, 기능 상세, `/tour`, `/inquiry`, `/privacy`, sitemap, robots), 옛 주소는 308 한 번
+- [ ] 문의 양식을 건드렸다면 Preview 에서 시험 문의 1건이 저장되는지 확인하고 지운다 (`inquiry.md`)
 
 ## 롤백
 

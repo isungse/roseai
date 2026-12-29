@@ -36,6 +36,7 @@ ROSE-AI 가 만든 그룹웨어 **ROSE-AI WORKS** 의 제품 소개 사이트 (�
 - `seo.md` — 메타태그, sitemap, OG 이미지
 - `accessibility.md` — a11y 체크리스트
 - `deployment.md` — Vercel 배포 & 환경변수
+- `inquiry.md` — 1:1 도입 문의: 저장·알림·개인정보·스팸 방지·운영 절차
 
 세션 종료 시 변경 사항은 해당 rule 파일에 업데이트.
 200줄이 넘으면 분할.
